@@ -1,0 +1,10 @@
+# Applicant data never belongs in git.
+inbox/*
+!inbox/.gitkeep
+work/
+reports/
+memory/ledger.json
+memory/runs.jsonl
+*.tmp
+
+# memory/calibration.md IS committed: it is approved policy, and its history matters.

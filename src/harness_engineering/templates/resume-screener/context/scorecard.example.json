@@ -1,0 +1,17 @@
+{
+  "item_id": "3f9a2c71b0de",
+  "label": "Applicant 3f9a2c71",
+  "source": "inbox/applicant-cv.pdf",
+  "text": "work/text/3f9a2c71b0de.txt",
+  "summary": "Three years selling insurance with a measured result; little AI evidence.",
+  "scores": {
+    "C1": { "score": 5, "evidence": ["Relationship Manager, term and health insurance, 2021 - present"], "reason": "Three years closing a considered purchase." },
+    "C2": { "score": 5, "evidence": ["achieved 118% of annual premium target in FY24"], "reason": "Number with a reference point." },
+    "C3": { "score": 3, "evidence": ["met 6-8 families a week at home to review cover"], "reason": "Families making a personal decision, not students." },
+    "C4": { "score": 1, "evidence": [], "reason": "No AI-related action described." },
+    "C5": { "score": 3, "evidence": ["explained policy options in Hindi, Marathi and English"], "reason": "Customer-facing, multilingual; no training or writing." },
+    "C6": { "score": 3, "evidence": ["handled the Thane renewals book"], "reason": "Named area of responsibility, outcome not described." }
+  },
+  "concerns": ["No evidence of interest in AI."],
+  "questions": ["What did you do differently in FY24 to reach 118%?"]
+}

@@ -1,0 +1,32 @@
+{
+  "permissions": {
+    "allow": [
+      "Read",
+      "Glob",
+      "Grep",
+      "Edit(./work/**)",
+      "Bash(harness-eng:*)",
+      "Bash(python -m harness_engineering:*)",
+      "Agent",
+      "Task"
+    ],
+    "ask": [
+      "Edit(./memory/calibration.md)",
+      "Edit(./context/**)",
+      "Edit(./harness.json)",
+      "Edit(./CLAUDE.md)"
+    ],
+    "deny": [
+      "Edit(./inbox/**)",
+      "Edit(./reports/**)",
+      "Edit(./memory/ledger.json)",
+      "Edit(./memory/runs.jsonl)",
+      "Bash(rm:*)",
+      "Bash(mv:*)",
+      "Bash(curl:*)",
+      "Bash(wget:*)",
+      "WebFetch",
+      "WebSearch"
+    ]
+  }
+}

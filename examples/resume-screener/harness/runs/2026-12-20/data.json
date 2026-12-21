@@ -1,0 +1,317 @@
+{
+  "title": "Admissions advisor screening",
+  "date": "2026-12-20",
+  "item_label": "applicant",
+  "decider": "The hiring manager",
+  "criteria": [
+    {
+      "id": "C1",
+      "name": "Relevant sales experience",
+      "weight": 0.25
+    },
+    {
+      "id": "C2",
+      "name": "Demonstrated performance",
+      "weight": 0.25
+    },
+    {
+      "id": "C3",
+      "name": "Customer experience",
+      "weight": 0.15
+    },
+    {
+      "id": "C4",
+      "name": "Curiosity about AI",
+      "weight": 0.15
+    },
+    {
+      "id": "C5",
+      "name": "Communication",
+      "weight": 0.1
+    },
+    {
+      "id": "C6",
+      "name": "Ownership",
+      "weight": 0.1
+    }
+  ],
+  "decisions": [
+    "Shortlist",
+    "Maybe",
+    "Not recommended"
+  ],
+  "counts": {
+    "Shortlist": 1,
+    "Maybe": 1,
+    "Not recommended": 2
+  },
+  "rules": [
+    "Not recommended when total < 3.0 or C1 == 1",
+    "Shortlist when total >= 3.8 and C1 >= 3 and C2 >= 3",
+    "Maybe when total >= 3.0",
+    "otherwise Needs human review"
+  ],
+  "items": [
+    {
+      "id": "8d7199094c31",
+      "label": "Ananya Rao",
+      "source": "inbox/ananya-rao.txt",
+      "summary": "Three years closing course enrolments with a measured, ranked result and a self-built AI tool.",
+      "decision": "Shortlist",
+      "total": 4.8,
+      "scores": {
+        "C1": {
+          "score": 5,
+          "evidence": [
+            "Senior Admissions Counsellor, BrightPath Online Learning, 2022 - present"
+          ],
+          "reason": "Three years closing a considered purchase (courses)."
+        },
+        "C2": {
+          "score": 5,
+          "evidence": [
+            "121% of annual target; ranked 3rd of 28 counsellors"
+          ],
+          "reason": "A number with two reference points."
+        },
+        "C3": {
+          "score": 5,
+          "evidence": [
+            "Counselled students and parents over phone and video"
+          ],
+          "reason": "Exactly our audience."
+        },
+        "C4": {
+          "score": 5,
+          "evidence": [
+            "Wrote a shared library of ChatGPT prompts for drafting follow-up messages"
+          ],
+          "reason": "Built something with AI that 12 colleagues use."
+        },
+        "C5": {
+          "score": 3,
+          "evidence": [
+            "Counselled students and parents over phone and video, typically 3-4 calls"
+          ],
+          "reason": "Customer-facing; no training or writing evidence."
+        },
+        "C6": {
+          "score": 5,
+          "evidence": [
+            "Took ownership of the weekend enquiry queue",
+            "cut first response time from 26 hours to 5 hours"
+          ],
+          "reason": "Fixed a process herself, with a measured outcome."
+        }
+      },
+      "concerns": [
+        "Only one year outside education sales."
+      ],
+      "questions": [
+        "What did you change in FY24 to reach 121%?",
+        "How did you get the team to adopt the prompt library?"
+      ],
+      "review": {
+        "verdict": "confirm",
+        "confidence": "high",
+        "notes": "Every quote supports its score; C5 correctly held at 3."
+      },
+      "flags": [],
+      "issues": []
+    },
+    {
+      "id": "092085cd65a6",
+      "label": "Rohan Mehta",
+      "source": "inbox/rohan-mehta.txt",
+      "summary": "Three years selling test-prep courses to students and parents; no measured results.",
+      "decision": "Maybe",
+      "total": 3.6,
+      "scores": {
+        "C1": {
+          "score": 5,
+          "evidence": [
+            "Business Development Associate - EduNext Academy (2021 - 2024)",
+            "converted them through counselling calls and campus visits"
+          ],
+          "reason": "Three years converting course enquiries."
+        },
+        "C2": {
+          "score": 3,
+          "evidence": [
+            "Consistently exceeded targets and was recognised as a top performer"
+          ],
+          "reason": "Recognition without a number or reference point: 3 at most."
+        },
+        "C3": {
+          "score": 5,
+          "evidence": [
+            "Handled enquiries from students and parents"
+          ],
+          "reason": "Exactly our audience."
+        },
+        "C4": {
+          "score": 3,
+          "evidence": [
+            "Google \"AI Essentials\" course, 2024"
+          ],
+          "reason": "A named course; nothing built or used."
+        },
+        "C5": {
+          "score": 1,
+          "evidence": [],
+          "reason": "Only 'excellent communication skills'."
+        },
+        "C6": {
+          "score": 3,
+          "evidence": [
+            "Managed the Jaipur and Ajmer territory end to end"
+          ],
+          "reason": "Named territory; outcome not described."
+        }
+      },
+      "concerns": [
+        "No measured result anywhere.",
+        "Retail role 2019-2021 is transactional selling."
+      ],
+      "questions": [
+        "What was your monthly target, and what did you achieve against it?"
+      ],
+      "review": {
+        "verdict": "correct",
+        "confidence": "high",
+        "notes": "C2 was scored 5 for an unmeasured claim.",
+        "corrections": [
+          {
+            "criterion": "C2",
+            "from": 5,
+            "to": 3,
+            "evidence": [
+              "Consistently exceeded targets and was recognised as a top performer"
+            ],
+            "reason": "No number or reference point; the rubric caps this at 3."
+          }
+        ],
+        "missed_concerns": [
+          "Retail role 2019-2021 is transactional selling."
+        ]
+      },
+      "flags": [
+        "reviewer corrected"
+      ],
+      "issues": []
+    },
+    {
+      "id": "0479dd682c13",
+      "label": "Daniel Okafor",
+      "source": "inbox/daniel-okafor.txt",
+      "summary": "Hospitality supervisor; strong with guests and training, no sales experience.",
+      "decision": "Not recommended",
+      "total": 1.9,
+      "scores": {
+        "C1": {
+          "score": 1,
+          "evidence": [],
+          "reason": "No sales experience described."
+        },
+        "C2": {
+          "score": 1,
+          "evidence": [],
+          "reason": "No measured result."
+        },
+        "C3": {
+          "score": 3,
+          "evidence": [
+            "Resolved guest complaints and escalations at the front desk"
+          ],
+          "reason": "Customer-facing, different audience."
+        },
+        "C4": {
+          "score": 1,
+          "evidence": [],
+          "reason": "Nothing AI-related."
+        },
+        "C5": {
+          "score": 5,
+          "evidence": [
+            "Trained four new receptionists on the booking system"
+          ],
+          "reason": "Trained others."
+        },
+        "C6": {
+          "score": 3,
+          "evidence": [
+            "Supervised check-in and check-out for a 120-room hotel"
+          ],
+          "reason": "Named area of responsibility."
+        }
+      },
+      "concerns": [],
+      "questions": [
+        "Have you ever been responsible for converting enquiries into bookings?"
+      ],
+      "review": {
+        "verdict": "confirm",
+        "confidence": "high"
+      },
+      "flags": [],
+      "issues": []
+    },
+    {
+      "id": "92d0c3d9b035",
+      "label": "Meera Iyer",
+      "source": "inbox/meera-iyer.md",
+      "summary": "Short résumé: a current SaaS sales role with no detail.",
+      "decision": "Not recommended",
+      "total": 1.7,
+      "scores": {
+        "C1": {
+          "score": 3,
+          "evidence": [
+            "**Sales Executive**, a SaaS startup, 2023 - present"
+          ],
+          "reason": "Sales role; whether she closes is unclear."
+        },
+        "C2": {
+          "score": 1,
+          "evidence": [],
+          "reason": "No result stated."
+        },
+        "C3": {
+          "score": 1,
+          "evidence": [],
+          "reason": "No customer detail."
+        },
+        "C4": {
+          "score": 1,
+          "evidence": [],
+          "reason": "'AI tools' in a skills list is a buzzword."
+        },
+        "C5": {
+          "score": 1,
+          "evidence": [],
+          "reason": "No evidence."
+        },
+        "C6": {
+          "score": 3,
+          "evidence": [
+            "Responsible for sales and customer relationships."
+          ],
+          "reason": "Named responsibility, nothing more."
+        }
+      },
+      "concerns": [
+        "Very little evidence; the résumé may undersell her."
+      ],
+      "questions": [
+        "What do you sell, to whom, and what were your numbers last quarter?"
+      ],
+      "review": {
+        "verdict": "confirm",
+        "confidence": "medium",
+        "notes": "Sparse résumé; a short call may be worth it if the pipeline is thin."
+      },
+      "flags": [],
+      "issues": []
+    }
+  ]
+}

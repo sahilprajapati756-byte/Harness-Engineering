@@ -1,161 +1,137 @@
+<p align="center"><img src=".claude-plugin/icon.png" width="96" alt=""></p>
+
 # Harness Engineering
 
-**Stop upgrading the model. Build the harness.**
+**You already have a Formula 1 engine. This builds the car around it.**
 
-A stronger model still gives three different answers to the same question if nothing around
-it defines what "good" means, checks the evidence, or remembers yesterday. This project gives
-you that surrounding system, ready to run with [Claude Code](https://claude.com/claude-code):
+Today's models are powerful, but most people use them like a plain chat: a different answer every
+time, no proof behind claims, nothing remembered tomorrow. A stronger model doesn't fix that. A
+**harness** does: the system around the model that gives it the right information, the right tools
+with limits, a fixed way of working, an independent checker, memory and, where it helps, a schedule.
 
-- **Project templates** that set up all six layers of a harness: context, tool access,
-  output, verification, memory and automation.
-- **`harness-eng`**, a small dependency-free Python CLI for the parts that should be
-  ordinary code rather than model judgement: arithmetic, decision thresholds, checking
-  that quotes really exist, de-duplicating work, and rendering the same report every day.
+This is a [Claude Code](https://claude.com/claude-code) plugin. Install it, run **`/harness`** in any
+project, answer a few questions, and Claude builds the six layers around your work.
 
-The flagship template is a résumé screener that turns about 20 applications a day into a
-verified, evidence-backed morning report. A recruiter still makes every decision. The
-`starter` template applies the same design to leads, support tickets, content review or
-research screening.
+## Install
 
-## Quick start
-
-You need Python 3.9+ and [Claude Code](https://docs.claude.com/en/docs/claude-code) (the CLI, or the Code tab in Claude Desktop).
-
-```powershell
-pip install "harness-engineering[pdf] @ git+https://github.com/OWNER/harness-engineering"
-harness-eng new resume-screener my-screener --samples
-cd my-screener
-harness-eng doctor
-claude
-```
-
-Then, inside Claude Code:
+In Claude Code:
 
 ```
-/screen-resumes
+/plugin install harness-engineering --marketplace OWNER/harness-engineering
 ```
 
-Open `reports/<today>.md`. Run `/screen-resumes` again and it reports nothing new, because
-the ledger remembers what it already processed.
+<sub>Older Claude Code versions: `/plugin marketplace add OWNER/harness-engineering`, then `/plugin install harness-engineering@harness-engineering`.</sub>
 
-> `pipx install` works too and keeps the CLI isolated. Drop `[pdf]` if you only use
-> `.docx`, `.txt` or `.md` files; PDF reading is the only optional dependency.
-
-## What happens on each run
+Then open any project folder and run:
 
 ```
-inbox/ ──► harness-eng pending --extract   new files only (SHA-256 ledger), text extracted once
-              │
-              ▼
-        Claude scores each item             rubric + calibration lessons, verbatim quotes
-              │
-              ▼
-        harness-eng check                   allowed scores? quotes exist? weights → total → decision
-              │
-              ▼
-        verifier agent (fresh context)      does each real quote actually support its score?
-              │
-              ▼
-        harness-eng report                  same structure every day, numbers computed by code
-              │
-              ▼
-        harness-eng record / runlog         done, failed, no_new: a quiet inbox ≠ a broken run
+/harness
 ```
 
-## The six layers, and where each lives
+Commands from a plugin may also be listed with the plugin's name in front (for example
+`/harness-engineering:harness`); typing `/harness` finds it.
 
-| Layer | Question it answers | In a project |
+## What happens
+
+`/harness` takes 15–40 minutes, most of it the first layer. You can stop at any time; running it again
+continues where you left off.
+
+| # | Layer | Like an F1 team's… | What Claude does | You |
+|---|---|---|---|---|
+| 1 | **Context** | race briefing | Interviews you, then writes `CLAUDE.md`, the brief, the rules for judging good work, and a good example with a *do-not-copy* list | answer questions |
+| 2 | **Tools** | steering, brakes, radio, track limits | Works out which tools the job needs, explains each one and how to connect it, then sets limits that Claude Code **enforces** | connect, confirm limits |
+| 3 | **Output** | rehearsed pit stop | Builds 2–3 sample outputs from your real data (text report, interactive HTML dashboard, spreadsheet, task summary), you pick one, it becomes a fixed template and a one-command workflow | pick a sample |
+| 4 | **Verification** | pit wall | Hands exact checks to code and creates an independent, read-only verifier agent personalised to your rules; proves it catches a planted mistake | nothing |
+| 5 | **Memory** | data from every past race | A record of work already done (nothing is redone) and lessons from your corrections, which never change without your approval | nothing |
+| 6 | **Automation** | start lights | Only for repeating work, and only after it works by hand: helps you schedule it | choose a time |
+
+## What you end up with
+
+```
+your-project/
+├── CLAUDE.md                      rules Claude reads every session
+├── .claude/
+│   ├── settings.json              enforced limits: what Claude may read, change, send or delete
+│   ├── skills/<your-command>/     your one-command workflow, e.g. /screen-resumes or /do-task
+│   └── agents/verifier.md         your personalised, read-only checker
+└── harness/
+    ├── context/                   brief, rules, good example
+    ├── tools.md                   each tool, why it's there, its limits
+    ├── output/                    the fixed format and template
+    ├── checks/                    exact checks (repeating work)
+    ├── memory/                    work log, run log, decisions, approved lessons
+    └── reports/                   every result, in the same format
+```
+
+## Two finished examples
+
+| | [Résumé screener](examples/resume-screener/) | [Coding project](examples/coding-project/) |
 |---|---|---|
-| **Context** | What counts as good work? | `CLAUDE.md`, `context/rubric.md`, `context/ideal-candidate.md`, `harness.json` |
-| **Tool access** | What can the system read or change? | `.claude/settings.json`: inbox read-only, policy files need approval, no web access |
-| **Output** | What steps and deliverable repeat? | `.claude/skills/screen-resumes/SKILL.md`, `harness-eng report` |
-| **Verification** | How do we catch a plausible mistake? | `harness-eng check` (code), `.claude/agents/verifier.md` (judgement) |
-| **Memory** | What carries over between runs? | `memory/ledger.json` (work done), `memory/calibration.md` (approved lessons) |
-| **Automation** | What starts the work? | `scripts/run-daily.ps1`, `scripts/run-daily.sh`, or a Claude Desktop scheduled task |
+| Kind | `repeating`: 15–20 applications a day | `build`: a web API maintained by a team |
+| Your command | `/screen-resumes` | `/do-task <what to do>` |
+| Output | [interactive dashboard](examples/resume-screener/harness/reports/2026-12-20.html) ranking applicants, every score backed by a quote | [task summary](examples/coding-project/harness/reports/2026-12-21-due-date-filter.md): what changed, the proof, the reviewer's verdict |
+| Verification | code checks every quote exists and computes totals; the verifier checks each quote really earns its score | the verifier re-runs tests, lint and types, and compares the change with the request |
+| Memory | already-screened files are skipped; `/calibrate` turns disagreements into approved rules | decisions log; `/calibrate` for repeated mistakes |
+| Automation | weekday mornings, after manual runs are trusted | none |
 
-More detail, including the design choices that go beyond the original idea, is in
-[docs/the-six-layers.md](docs/the-six-layers.md).
+In the résumé example's sample run, the code check caught an **invented quote** ("exceeded quota by
+40%" is not in the résumé), and the verifier corrected a score given for an unmeasured claim. That one
+correction moved an applicant from *Shortlist* (4.10) to *Maybe* (3.60).
 
-## Templates
-
-| Template | Use it for |
-|---|---|
-| `resume-screener` | A complete worked example: six weighted criteria, 1/3/5 scale, shortlist thresholds, four fictional sample résumés |
-| `starter` | Any evidence-scored review. Rename the criteria, write the rubric, fill the TODOs |
-
-```powershell
-harness-eng templates
-harness-eng new starter lead-qualifier
-```
-
-## CLI reference
-
-Run inside a project folder (any subfolder works). Add `--json` for machine-readable output.
+## All commands
 
 | Command | What it does |
 |---|---|
-| `new <template> <dir> [--samples]` | Create a project |
-| `doctor` | Check the project is wired up: weights, rubric/config drift, permissions, PDF support |
-| `rules` | Show criteria, weights and decision rules |
-| `score C1=5 C2=3 ...` | Compute a total and decision by hand |
-| `pending [--extract]` | List new, revised and previously failed inbox files; extract their text |
-| `ledger` | Every inbox file and its state |
-| `check <scorecard> [--write]` | Scale, evidence, quote existence, arithmetic and decision |
-| `report [--date]` | Render `reports/<date>.md` from that day's scorecards |
-| `record <id> --status done\|failed\|skipped` | Update the ledger |
-| `runlog add <status>` / `runlog show` | Record or show run outcomes |
-| `diff <old> <new>` | Every score and decision that changed between two sets of scorecards |
-
-Decision rules are data, not code. From `harness.json`:
-
-```json
-{ "label": "Shortlist", "when": { "all": [
-    { "left": "total", "op": ">=", "right": 3.8 },
-    { "left": "C1", "op": ">=", "right": 3 },
-    { "left": "C2", "op": ">=", "right": 3 } ] } }
-```
-
-Rules are tried in order and the first match wins. Totals use exact decimal arithmetic,
-so 3.8 is never 3.7999.
+| `/harness` | Build all six layers, in order; resumes where you left off |
+| `/harness-context`, `/harness-tools`, `/harness-output`, `/harness-verify`, `/harness-memory`, `/harness-automate` | Build or redo one layer (e.g. `/harness-tools` after connecting a new tool) |
+| `/harness-status` | Check every layer actually works, and what to do next |
+| `/calibrate <date or task> <what was wrong>` | Turn a disagreement into a proposed general rule; saved only if you approve; then shows every past result it would change |
 
 ## Design principles
 
-1. **Code does arithmetic; the model does judgement.** The model never writes a total.
-2. **No quote, no score.** Anything above the minimum needs verbatim evidence that code can find.
+1. **Code does arithmetic; the model does judgement.** Totals, thresholds, "does this quote exist", "was
+   this file already processed" are checked by code, never by the model.
+2. **No evidence, no claim.** Every judgement points to the exact words, line, test or output that proves it.
 3. **The checker may say "this is fine".** A reviewer that must always find a flaw will invent one.
-4. **Permissions are enforced, not requested.** A sentence in a Markdown file cannot revoke
-   access; `.claude/settings.json` can.
-5. **Recording work is automatic; changing policy is not.** `/calibrate` proposes a general
-   rule, waits for a person's yes, then replays past cases to show every decision it changes.
-6. **Distinguish every outcome.** New report, nothing new and failed run are logged differently.
+4. **Limits are enforced, not requested.** A sentence in `CLAUDE.md` is a request; `.claude/settings.json` is enforced.
+5. **Recording work is automatic; changing policy is not.** Lessons need your yes, and are replayed on past results first.
+6. **Automate only what already works by hand.**
 
-## Before you rely on it
+## What it does not do
 
-- Test with a borderline case and one with missing evidence, not only a clear one.
-  Three identical answers on one easy input prove consistency, not correctness.
-- If you screen people, check the law that applies to automated assessment where you
-  operate, keep a person responsible for every decision, and audit outcomes regularly.
-- Source files, extracted text, scorecards and reports are excluded from git by the
-  template's `.gitignore`. Keep it that way.
+- It does not make the model smarter. It makes its output consistent, checkable and repeatable.
+- It does not replace your judgement: you make the decisions that matter.
+- It is only as good as your answers in Layer 1. Vague rules give vague results; `/calibrate` sharpens them over time.
+
+## Requirements
+
+- Claude Code (CLI, desktop app or IDE extension).
+- For repeating work with exact checks: Python 3.8+ (`pip install pypdf` if your items are PDFs).
+  Build projects need nothing extra.
+
+## Repository layout
+
+```
+.claude-plugin/       plugin and marketplace manifests, icon
+skills/               /harness, the six layer skills, /harness-status, /calibrate (+ their templates)
+kit/harness_kit.py    the exact-check kit copied into projects (single file, standard library only)
+examples/             two finished harnesses
+docs/                 the six layers in depth
+tests/                kit and plugin structure tests
+```
 
 ## Contributing
 
-```powershell
-git clone https://github.com/OWNER/harness-engineering
-cd harness-engineering
-pip install -e ".[pdf]"
+```
 python -m unittest discover -s tests -v
+claude plugin validate .
 ```
 
-New templates go in `src/harness_engineering/templates/<name>/` and need a `harness.json`
-and a one-line `TEMPLATE.txt`. Folders and files that start with a dot are stored without
-it (`dot-claude/`, `gitignore`) so packaging keeps them; `harness-eng new` restores the dot.
-The scaffold test runs `doctor` against every template.
+Try a change locally with `claude --plugin-dir .` in a test project. If you change `kit/harness_kit.py`,
+copy it over `examples/resume-screener/harness/checks/harness_kit.py` (a test checks they match).
 
 ## Credits
 
 The six-layer framing follows the talk
 [Stop Upgrading Your AI Model (Build A Harness Instead)](https://www.youtube.com/watch?v=QRFyNJnrHxM).
-This project is an independent implementation and is not affiliated with its authors.
-
-MIT licensed.
+This project is an independent implementation and is not affiliated with its authors. MIT licensed.

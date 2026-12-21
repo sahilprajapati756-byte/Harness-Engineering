@@ -1,0 +1,21 @@
+{
+  "name": "harness-engineering",
+  "version": "0.2.0",
+  "description": "Build a harness around the model instead of waiting for a better one. /harness interviews you about your project and builds six layers around Claude: context, tool access, output, verification, memory and (only when it helps) automation.",
+  "author": {
+    "name": "Harness Engineering contributors"
+  },
+  "license": "MIT",
+  "homepage": "https://github.com/OWNER/harness-engineering",
+  "repository": "https://github.com/OWNER/harness-engineering",
+  "keywords": [
+    "harness-engineering",
+    "context-engineering",
+    "verification",
+    "agents",
+    "skills",
+    "workflow",
+    "memory",
+    "automation"
+  ]
+}

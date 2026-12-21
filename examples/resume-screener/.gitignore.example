@@ -1,0 +1,8 @@
+# Applicant data never belongs in git.
+inbox/*
+!inbox/.gitkeep
+harness/work/
+harness/runs/
+harness/reports/
+harness/memory/work-log.json
+harness/memory/runs.jsonl

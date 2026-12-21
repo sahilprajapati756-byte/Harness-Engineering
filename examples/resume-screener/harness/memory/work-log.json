@@ -1,0 +1,37 @@
+{
+  "version": 1,
+  "items": {
+    "0479dd682c1359c52a029dffdfe5cfc7b4c3e4ed31fc34e41062fd37a666d675": {
+      "first_seen": "2026-12-21T10:52:24+00:00",
+      "attempts": 1,
+      "path": "inbox/daniel-okafor.txt",
+      "status": "done",
+      "updated": "2026-12-21T10:52:24+00:00",
+      "report": "harness/reports/2026-12-20.html"
+    },
+    "092085cd65a6354ff37186f8b6c5b8674955c53900d230d4372145fe895a90a6": {
+      "first_seen": "2026-12-21T10:52:24+00:00",
+      "attempts": 1,
+      "path": "inbox/rohan-mehta.txt",
+      "status": "done",
+      "updated": "2026-12-21T10:52:24+00:00",
+      "report": "harness/reports/2026-12-20.html"
+    },
+    "8d7199094c31429b35727c2c7adfd9e9bca5f868ccffcc89138af4b3d8cf54d9": {
+      "first_seen": "2026-12-21T10:52:25+00:00",
+      "attempts": 1,
+      "path": "inbox/ananya-rao.txt",
+      "status": "done",
+      "updated": "2026-12-21T10:52:25+00:00",
+      "report": "harness/reports/2026-12-20.html"
+    },
+    "92d0c3d9b0357293615c0f67451b23780ded9c3eeefff0dfaab1a7dc19ac046a": {
+      "first_seen": "2026-12-21T10:52:25+00:00",
+      "attempts": 1,
+      "path": "inbox/meera-iyer.md",
+      "status": "done",
+      "updated": "2026-12-21T10:52:25+00:00",
+      "report": "harness/reports/2026-12-20.html"
+    }
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "project": "Résumé screener for admissions advisors",
+  "kind": "repeating",
+  "decider": "The hiring manager",
+  "job_command": "screen-resumes",
+  "item_label": "applicant",
+  "inbox": "Local folder inbox/ (in production: a Google Drive for desktop synced folder)",
+  "inbox_path": "inbox",
+  "extensions": [".pdf", ".docx", ".txt", ".md"],
+  "scoring": true,
+  "python": "python",
+  "layers": {
+    "context": "done",
+    "tools": "done",
+    "output": "done",
+    "verification": "done",
+    "memory": "done",
+    "automation": "pending"
+  },
+  "notes": "automation: waiting until the manual runs have been trusted for a week",
+  "updated": "2026-12-20"
+}

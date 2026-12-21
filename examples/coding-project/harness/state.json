@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "project": "tasks-api",
+  "kind": "build",
+  "decider": "Priya (tech lead)",
+  "job_command": "do-task",
+  "scoring": false,
+  "python": null,
+  "layers": {
+    "context": "done",
+    "tools": "done",
+    "output": "done",
+    "verification": "done",
+    "memory": "done",
+    "automation": "skipped"
+  },
+  "notes": "automation: build project, work starts from a person's request",
+  "updated": "2026-12-21"
+}

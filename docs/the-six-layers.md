@@ -1,109 +1,129 @@
 # The six layers
 
-A **harness** is everything around a model that gives it the information, permissions,
-procedure, checks, history and trigger it needs to do one particular job reliably.
-Each layer below lists what the templates do and why, including where this project goes
-further than a demo needs to.
+A **harness** is everything around a model that gives it the information, permissions, procedure,
+checks, history and trigger it needs to do one job reliably. The model is the engine; the harness is
+the car, the team and the race strategy. This page explains each layer, what `/harness` builds for it,
+and the design choices behind it.
+
+## Two kinds of project
+
+| Kind | Meaning | Examples |
+|---|---|---|
+| `repeating` | The same kind of item arrives again and again and each needs the same treatment | résumés, leads, support tickets, invoices, content to review |
+| `build` | Making or changing something | software, an API, a document, research |
+
+Layer 1 decides the kind; layers 3, 5 and 6 build different things for each.
 
 ## 1. Context: what counts as good work?
 
-A job description says what the work is. It does not say how to judge an application. The
-rubric does: criteria, weights, a fixed scale (1, 3, 5) and what earns each score.
+**F1:** the race briefing — objective, track, conditions, constraints, strategy.
 
-- **Split into files people can maintain separately**: `context/jd.md`, `context/rubric.md`,
-  `context/ideal-candidate.md`, and `CLAUDE.md` for rules every session starts with.
-- **Machine-readable policy in `harness.json`**: weights and thresholds are data, so code can
-  apply them. `harness-eng doctor` fails if the written rubric drops a criterion ID.
-- **Examples with limits**: a model imitates whatever stands out in an example. The
-  example file says which details are incidental (employer, city, tool) so it copies the
-  standard of evidence, not the surface.
-- **Lower when unsure; no evidence means the minimum.** These two rules remove most
-  over-scoring.
+A job description says what the work is. It does not say how to judge it; that gap is where
+inconsistent answers come from. `/harness-context` interviews the owner and writes:
 
-## 2. Tool access: what can the system read or change?
+- `harness/context/brief.md`: the work, who uses the result, **who decides**, what would be harmful.
+- `harness/context/rules.md`: for repeating work, 3–6 criteria with what earns each score on a small
+  scale (1, 3, 5); for build work, the definition of done, conventions and a never-touch list.
+- `harness/context/good-example.md`: one strong example **plus a list of what not to copy**. A model
+  imitates whatever stands out in an example; naming the incidental details (company, city, tool,
+  style) makes it copy the standard of evidence instead.
+- `CLAUDE.md`: a short section loaded in every session — the job, where files live, core rules,
+  boundaries, and that a person makes the decisions.
+- `harness/checks/scoring.json` (scoring projects): weights and decision rules as data, so code can apply them.
 
-Being able to list files proves retrieval works. It says nothing about what else is possible.
+Two rules remove most over-judgement: **no evidence, lowest score**, and **between two plausible
+scores, take the lower**. The interview turns vague answers ("good communication") into checkable
+ones ("trained others, presented, wrote").
 
-- `.claude/settings.json` **denies** edits to `inbox/`, `reports/` and the ledger, denies
-  `rm`, `mv`, `curl`, `wget` and web access, and **asks** before any change to policy files.
-  In a headless scheduled run nobody can approve, so "ask" means "no".
-- The CLI only reads the inbox. Extracted text goes to `work/text/`.
-- To use Google Drive or OneDrive, point `"inbox"` in `harness.json` at a synced folder.
-  If you use a Drive connector instead, give it read-only scope on the inbox folder.
+## 2. Tools: what can the system read or change?
 
-## 3. Output: what steps and deliverable repeat?
+**F1:** steering, brakes, DRS, radio — each with a purpose, all within track limits.
 
-- **The skill** (`/screen-resumes`) fixes the order of operations: rules, new files,
-  score each separately, check, review, report, record.
-- **The report is rendered by code** (`harness-eng report`), so day five looks like day one
-  and every number in it was computed, not written.
+`/harness-tools` reads the context, lists each **need** (read new items, look up a record, run the
+tests), and recommends the simplest tool for each, from a local folder up to an official connector.
+Most people waste time here because they don't know what to connect; the recommendation comes from
+what the project actually needs. The person connects and signs in themselves; Claude never handles
+passwords or keys.
 
-A well-formatted report can still contain a fabricated claim. That is the next layer's job.
+Then the limits. Being able to list files proves access, not safety. Each tool's actions are sorted
+into read (allow), write (ask, or allow only in the harness's own output folder), send (deny unless
+needed) and delete/move/share (deny), and written to `.claude/settings.json`, which Claude Code
+enforces. A rule only in `CLAUDE.md` is a request; a rule in settings is a limit.
 
-## 4. Verification: how do we catch a plausible mistake?
+## 3. Output: what steps and result repeat?
 
-Split by what each checker is good at:
+**F1:** the pit stop — a rehearsed sequence, the same every time.
+
+If today's result is a tidy table and tomorrow's is three paragraphs, nothing can be compared.
+`/harness-output` builds **2–3 samples from the person's real data** (a text report, an interactive
+HTML dashboard, spreadsheet rows, a task summary) and lets them pick and adjust one, instead of asking
+an abstract "what format do you want?". The choice becomes:
+
+- `harness/output/spec.md` and a fixed template. For HTML, the template never changes; each run only
+  injects new data, so every report looks identical, with tables, charts, filters and search.
+- `.claude/skills/<command>/SKILL.md`: the whole procedure as one command (`/screen-resumes`,
+  `/do-task`). Read the rules, find new work, judge each item on its own, check, review, report, record.
+
+Results are always saved as data as well, so the verifier and later runs can compare them; a designed
+page is drawn from the data, never the only copy.
+
+## 4. Verification: how is a plausible mistake caught?
+
+**F1:** the pit wall — engineers who see what the driver can't.
+
+If the same Claude checks its own work it mostly agrees with itself. `/harness-verify` splits checks:
 
 | Check | Done by |
 |---|---|
-| Every criterion scored, on the allowed scale | `harness-eng check` |
-| Scores above the minimum cite evidence | `harness-eng check` |
-| Each quote exists in the source text | `harness-eng check` (normalises case, quotes, dashes, hyphenated line breaks; allows `...` between fragments in order) |
-| Weighted total and decision band | `harness-eng check` (exact decimals) |
-| A real quote actually supports the score | verifier agent |
-| Omitted concerns, use of excluded attributes | verifier agent |
-| Rule combinations the rubric does not cover | escalate to a person |
+| Allowed scores, evidence present, **each quote exists in the source**, weighted total, decision band | code (`harness/checks/harness_kit.py`) |
+| Tests, lint, type checks, build | code (the project's own commands) |
+| Does a real quote actually earn its score? Is the change what was asked? What was missed? Any excluded attribute used? | the verifier agent |
+| Cases the rules don't cover | the person (escalation) |
 
-The verifier starts with a fresh context, gets only file paths (not the screener's
-reasoning), has read-only tools, and is explicitly allowed to confirm. Corrections must quote
-the source verbatim, and the corrected card is re-checked by code. Two agents can share a blind
-spot, so "escalate" exists and the report flags it.
+The verifier is a separate agent with a fresh context. It gets file paths, never the worker's reasoning,
+and read-only tools. It is **allowed to confirm**: a checker that must always find a flaw will invent one.
+Its corrections need evidence too, and are re-checked by code. The layer ends by planting a mistake
+(an invented quote) and showing it is caught.
 
-**Worked example.** C2 (performance) scored 5 for "consistently exceeded targets" gives a total
-of 4.10 and *Shortlist*. The phrase is real but has no number, so the rubric says 3 at most.
-At 3, C2 contributes 0.50 less: total 3.60, *Maybe*. One unsupported rating crossed a
-decision boundary. `tests/test_harness.py` checks this exact case.
+Example: "consistently exceeded targets" is a real phrase, but it has no number. Scored 5 it gives a
+total of 4.10 (*Shortlist*); the rubric allows 3 at most, which gives 3.60 (*Maybe*). One unsupported
+score crossed a decision boundary. The kit's tests check this exact case.
 
 ## 5. Memory: two different questions
 
-**What work has already finished?** `memory/ledger.json` is keyed by a SHA-256 hash of each
-file's bytes, not its name. Two people can both send `resume.pdf`, and a revised file can keep its
-name. States: `new`, `revised` (same path, new content), `retry` (failed before), `duplicate`
-(same content under another name) and `done`. Failed files stay eligible.
+**F1:** every race is data for the next.
 
-**What should change after a mistake?** This must not happen silently. `/calibrate` can only be
-started by a person (`disable-model-invocation: true`). It diagnoses the disagreement, proposes
-a **general** rule, waits for approval, appends it to `memory/calibration.md`, re-scores past
-cases into `work/replay/`, and `harness-eng diff` shows every changed decision, including ones
-nobody asked to change. Lessons are withdrawn, never deleted.
+**What has already been done?** Repeating projects keep `harness/memory/work-log.json`, keyed by a hash
+of each item's **content**, not its name: two different `resume.pdf` files are two items, a revised file
+is new work, failed items are retried. Every run also writes one line to `runs.jsonl`. Build projects
+keep `decisions.md` so later sessions don't undo choices already made.
 
-This changes what future runs read. It does not retrain the model.
+**What should change after a mistake?** This must never happen silently, or small changes pile up into
+rules nobody agreed to. `/calibrate` can only be started by the owner. It diagnoses the disagreement,
+proposes a **general** rule, waits for approval, saves it to `lessons.md`, then re-checks past results
+and shows every outcome that would change, including unexpected ones. Lessons are withdrawn, never
+deleted. This changes what future runs read; it does not retrain the model.
 
 ## 6. Automation: what starts the work?
 
-Only automate a procedure that already works by hand. Options:
+**F1:** the start lights trigger a sequence that is already rehearsed.
 
-- Claude Desktop scheduled task with the prompt `/screen-resumes` (computer on, app open).
-- `scripts/run-daily.ps1` from Windows Task Scheduler, or `scripts/run-daily.sh` from cron;
-  both run `claude -p` headless and log to `work/logs/`.
+`/harness-automate` skips build projects entirely. For repeating work it refuses to schedule anything
+until a manual run has produced a report the owner has read. Then: a Claude Desktop scheduled task, or
+Windows Task Scheduler / cron with the provided script. Before the first unattended run the folder must
+be trusted once interactively (Claude Code ignores a project's `allow` rules until then), and the
+scheduler needs a long-lived sign-in (`claude setup-token`). Every run ends in `runs.jsonl` as
+`reported`, `no_new`, `partial` or `failed`, so a quiet day never looks like a broken one.
 
-Before scheduling: open the folder interactively once and accept the trust prompt (Claude
-Code ignores a project's `allow` rules until then), and give the scheduler a long-lived
-credential (`claude setup-token` → `CLAUDE_CODE_OAUTH_TOKEN`, or an API key). Both failures
-show up as a `failed` run, which is exactly why run outcomes are logged.
+## Adapting to other work
 
-`harness-eng runlog show` distinguishes `reported`, `no_new`, `partial` and `failed`, so a
-quiet inbox never looks the same as a broken connection.
-
-## Adapting the design
-
-| Use | What the system produces | What must be verified |
+| Use | What the harness produces | What the verifier must confirm |
 |---|---|---|
-| Sales qualification | Handoff with the buyer's stated need and next step | The prospect actually said it |
-| Customer support | Proposed resolution linked to an order | Policy covers the order; action is authorised |
+| Sales qualification | A handoff with the buyer's stated need and next step | The prospect actually said it |
+| Customer support | A proposed resolution linked to an order | The policy covers the order; the action is allowed |
 | Content review | Claims that need evidence | Each citation supports the exact claim |
-| Research assistance | Studies compared by method and outcome | Units, sample and conclusion match the paper |
+| Research | Studies compared by method and outcome | Units, sample and conclusion match the paper |
+| Software | A change with proof | Tests pass; the change is what was asked, and nothing more |
 
-Start from `harness-eng new starter <folder>`. Change one layer at a time, replay the same
-fixed cases after each change, and only compare models once the remaining errors are about
-understanding rather than missing context, wrong data or a broken workflow.
+Change one layer at a time and re-run the same fixed cases after each change. Compare models only
+once the remaining errors are about understanding, not missing context, wrong data or a broken workflow.

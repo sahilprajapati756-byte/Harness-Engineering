@@ -1,0 +1,65 @@
+{
+  "item_id": "92d0c3d9b035",
+  "label": "Meera Iyer",
+  "source": "inbox/meera-iyer.md",
+  "text": "harness/work/text/92d0c3d9b035.txt",
+  "summary": "Short résumé: a current SaaS sales role with no detail.",
+  "scores": {
+    "C1": {
+      "score": 3,
+      "evidence": [
+        "**Sales Executive**, a SaaS startup, 2023 - present"
+      ],
+      "reason": "Sales role; whether she closes is unclear."
+    },
+    "C2": {
+      "score": 1,
+      "evidence": [],
+      "reason": "No result stated."
+    },
+    "C3": {
+      "score": 1,
+      "evidence": [],
+      "reason": "No customer detail."
+    },
+    "C4": {
+      "score": 1,
+      "evidence": [],
+      "reason": "'AI tools' in a skills list is a buzzword."
+    },
+    "C5": {
+      "score": 1,
+      "evidence": [],
+      "reason": "No evidence."
+    },
+    "C6": {
+      "score": 3,
+      "evidence": [
+        "Responsible for sales and customer relationships."
+      ],
+      "reason": "Named responsibility, nothing more."
+    }
+  },
+  "concerns": [
+    "Very little evidence; the résumé may undersell her."
+  ],
+  "questions": [
+    "What do you sell, to whom, and what were your numbers last quarter?"
+  ],
+  "review": {
+    "verdict": "confirm",
+    "confidence": "medium",
+    "notes": "Sparse résumé; a short call may be worth it if the pipeline is thin."
+  },
+  "computed": {
+    "total": 1.7,
+    "decision": "Not recommended",
+    "rule": 0
+  },
+  "check": {
+    "status": "pass",
+    "issues": [],
+    "checked_at": "2026-12-21T10:52:23+00:00",
+    "source_sha256": "92d0c3d9b0357293615c0f67451b23780ded9c3eeefff0dfaab1a7dc19ac046a"
+  }
+}

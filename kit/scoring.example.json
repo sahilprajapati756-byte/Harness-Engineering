@@ -1,0 +1,26 @@
+{
+  "title": "Admissions advisor screening",
+  "item_label": "applicant",
+  "decider": "The hiring manager",
+  "scale": { "allowed": [1, 3, 5], "evidence_required_above": 1 },
+  "criteria": [
+    { "id": "C1", "name": "Relevant sales experience", "weight": 0.25 },
+    { "id": "C2", "name": "Demonstrated performance", "weight": 0.25 },
+    { "id": "C3", "name": "Customer experience", "weight": 0.15 },
+    { "id": "C4", "name": "Curiosity about AI", "weight": 0.15 },
+    { "id": "C5", "name": "Communication", "weight": 0.10 },
+    { "id": "C6", "name": "Ownership", "weight": 0.10 }
+  ],
+  "decisions": [
+    { "label": "Not recommended", "when": { "any": [
+      { "left": "total", "op": "<", "right": 3.0 },
+      { "left": "C1", "op": "==", "right": 1 } ] } },
+    { "label": "Shortlist", "when": { "all": [
+      { "left": "total", "op": ">=", "right": 3.8 },
+      { "left": "C1", "op": ">=", "right": 3 },
+      { "left": "C2", "op": ">=", "right": 3 } ] } },
+    { "label": "Maybe", "when": { "left": "total", "op": ">=", "right": 3.0 } }
+  ],
+  "fallback_decision": "Needs human review",
+  "display_order": ["Shortlist", "Maybe", "Not recommended", "Needs human review"]
+}

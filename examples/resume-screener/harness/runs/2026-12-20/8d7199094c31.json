@@ -1,0 +1,75 @@
+{
+  "item_id": "8d7199094c31",
+  "label": "Ananya Rao",
+  "source": "inbox/ananya-rao.txt",
+  "text": "harness/work/text/8d7199094c31.txt",
+  "summary": "Three years closing course enrolments with a measured, ranked result and a self-built AI tool.",
+  "scores": {
+    "C1": {
+      "score": 5,
+      "evidence": [
+        "Senior Admissions Counsellor, BrightPath Online Learning, 2022 - present"
+      ],
+      "reason": "Three years closing a considered purchase (courses)."
+    },
+    "C2": {
+      "score": 5,
+      "evidence": [
+        "121% of annual target; ranked 3rd of 28 counsellors"
+      ],
+      "reason": "A number with two reference points."
+    },
+    "C3": {
+      "score": 5,
+      "evidence": [
+        "Counselled students and parents over phone and video"
+      ],
+      "reason": "Exactly our audience."
+    },
+    "C4": {
+      "score": 5,
+      "evidence": [
+        "Wrote a shared library of ChatGPT prompts for drafting follow-up messages"
+      ],
+      "reason": "Built something with AI that 12 colleagues use."
+    },
+    "C5": {
+      "score": 3,
+      "evidence": [
+        "Counselled students and parents over phone and video, typically 3-4 calls"
+      ],
+      "reason": "Customer-facing; no training or writing evidence."
+    },
+    "C6": {
+      "score": 5,
+      "evidence": [
+        "Took ownership of the weekend enquiry queue",
+        "cut first response time from 26 hours to 5 hours"
+      ],
+      "reason": "Fixed a process herself, with a measured outcome."
+    }
+  },
+  "concerns": [
+    "Only one year outside education sales."
+  ],
+  "questions": [
+    "What did you change in FY24 to reach 121%?",
+    "How did you get the team to adopt the prompt library?"
+  ],
+  "review": {
+    "verdict": "confirm",
+    "confidence": "high",
+    "notes": "Every quote supports its score; C5 correctly held at 3."
+  },
+  "computed": {
+    "total": 4.8,
+    "decision": "Shortlist",
+    "rule": 1
+  },
+  "check": {
+    "status": "pass",
+    "issues": [],
+    "checked_at": "2026-12-21T10:52:22+00:00",
+    "source_sha256": "8d7199094c31429b35727c2c7adfd9e9bca5f868ccffcc89138af4b3d8cf54d9"
+  }
+}

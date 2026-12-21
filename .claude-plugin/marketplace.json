@@ -1,0 +1,19 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "harness-engineering",
+  "owner": {
+    "name": "Harness Engineering contributors"
+  },
+  "metadata": {
+    "description": "Six-layer harness builder for Claude Code: context, tools, output, verification, memory, automation."
+  },
+  "plugins": [
+    {
+      "name": "harness-engineering",
+      "source": "./",
+      "description": "Run /harness in any project. Claude interviews you, then builds the context, tool limits, a fixed output, an independent verifier, memory and (if useful) automation around your work.",
+      "category": "productivity",
+      "keywords": ["harness-engineering", "context-engineering", "verification", "skills", "agents"]
+    }
+  ]
+}

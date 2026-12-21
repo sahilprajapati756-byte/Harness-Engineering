@@ -1,0 +1,36 @@
+{
+  "permissions": {
+    "allow": [
+      "Read",
+      "Glob",
+      "Grep",
+      "Edit(./harness/work/**)",
+      "Edit(./harness/runs/**)",
+      "Edit(./harness/reports/**)",
+      "Bash(python harness/checks/harness_kit.py:*)",
+      "Bash(python3 harness/checks/harness_kit.py:*)",
+      "mcp__gdrive__search",
+      "mcp__gdrive__read_file"
+    ],
+    "ask": [
+      "Edit(./harness/context/**)",
+      "Edit(./harness/checks/scoring.json)",
+      "Edit(./harness/memory/lessons.md)",
+      "Edit(./CLAUDE.md)"
+    ],
+    "deny": [
+      "Edit(./inbox/**)",
+      "Edit(./harness/memory/work-log.json)",
+      "Edit(./harness/memory/runs.jsonl)",
+      "Bash(rm:*)",
+      "Bash(mv:*)",
+      "Bash(curl:*)",
+      "Bash(wget:*)",
+      "WebFetch",
+      "WebSearch",
+      "mcp__gdrive__delete_file",
+      "mcp__gdrive__move_file",
+      "mcp__gdrive__share_file"
+    ]
+  }
+}

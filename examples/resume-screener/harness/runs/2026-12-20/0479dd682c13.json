@@ -1,0 +1,64 @@
+{
+  "item_id": "0479dd682c13",
+  "label": "Daniel Okafor",
+  "source": "inbox/daniel-okafor.txt",
+  "text": "harness/work/text/0479dd682c13.txt",
+  "summary": "Hospitality supervisor; strong with guests and training, no sales experience.",
+  "scores": {
+    "C1": {
+      "score": 1,
+      "evidence": [],
+      "reason": "No sales experience described."
+    },
+    "C2": {
+      "score": 1,
+      "evidence": [],
+      "reason": "No measured result."
+    },
+    "C3": {
+      "score": 3,
+      "evidence": [
+        "Resolved guest complaints and escalations at the front desk"
+      ],
+      "reason": "Customer-facing, different audience."
+    },
+    "C4": {
+      "score": 1,
+      "evidence": [],
+      "reason": "Nothing AI-related."
+    },
+    "C5": {
+      "score": 5,
+      "evidence": [
+        "Trained four new receptionists on the booking system"
+      ],
+      "reason": "Trained others."
+    },
+    "C6": {
+      "score": 3,
+      "evidence": [
+        "Supervised check-in and check-out for a 120-room hotel"
+      ],
+      "reason": "Named area of responsibility."
+    }
+  },
+  "concerns": [],
+  "questions": [
+    "Have you ever been responsible for converting enquiries into bookings?"
+  ],
+  "review": {
+    "verdict": "confirm",
+    "confidence": "high"
+  },
+  "computed": {
+    "total": 1.9,
+    "decision": "Not recommended",
+    "rule": 0
+  },
+  "check": {
+    "status": "pass",
+    "issues": [],
+    "checked_at": "2026-12-21T10:52:22+00:00",
+    "source_sha256": "0479dd682c1359c52a029dffdfe5cfc7b4c3e4ed31fc34e41062fd37a666d675"
+  }
+}

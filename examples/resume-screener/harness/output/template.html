@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<!--
+  Harness dashboard template.
+
+  This file never changes between runs; only the data does. That is what keeps every report
+  identical in structure. `harness_kit.py report` (or `render`) replaces the HARNESS_DATA
+  placeholder below with JSON shaped like this:
+
+  {
+    "title": "Admissions advisor screening",      "date": "2026-12-21",
+    "item_label": "applicant",                    "decider": "the hiring manager",
+    "criteria":  [{"id": "C1", "name": "Relevant sales experience", "weight": 0.25}],
+    "decisions": ["Shortlist", "Maybe", "Not recommended", "Needs attention"],
+    "counts":    {"Shortlist": 1},
+    "rules":     ["Shortlist when total >= 3.8 and C1 >= 3"],
+    "items": [{
+      "id": "8d7199094c31", "label": "Ananya Rao", "source": "inbox/ananya.txt",
+      "decision": "Shortlist", "total": 4.8, "summary": "...",
+      "scores": {"C1": {"score": 5, "evidence": ["verbatim quote"], "reason": "..."}},
+      "concerns": [], "questions": [], "flags": [], "issues": [],
+      "review": {"verdict": "confirm", "confidence": "high", "notes": "..."}
+    }]
+  }
+
+  Projects without scores can leave "criteria" empty and put any key/value pairs in
+  item "fields"; they are shown as a table. Opened without data, it shows a small demo.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Harness report</title>
+<style>
+  :root {
+    --bg: #f7f7f5; --panel: #ffffff; --ink: #1d1d1b; --muted: #6b6b66; --line: #e4e3de;
+    --accent: #2f5bd3; --good: #1f8a4c; --mid: #b7791f; --bad: #b4372f; --neutral: #6b6b66;
+    --good-bg: #e6f4ec; --mid-bg: #fbf1df; --bad-bg: #f8e5e3; --neutral-bg: #eeeeea;
+    --quote: #f3f2ee; --radius: 10px;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #151514; --panel: #1e1e1c; --ink: #ecebe6; --muted: #a3a29b; --line: #34332f;
+      --accent: #7b9cff; --good: #5cc48a; --mid: #e3b25a; --bad: #ef7d74; --neutral: #a3a29b;
+      --good-bg: #183324; --mid-bg: #3a2e17; --bad-bg: #3d1d1a; --neutral-bg: #2a2a27;
+      --quote: #262624;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink);
+    font: 15px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  main { max-width: 1100px; margin: 0 auto; padding: 32px 20px 64px; }
+  header h1 { font-size: 24px; margin: 0 0 4px; }
+  header p { margin: 0; color: var(--muted); }
+  .note { margin: 16px 0 24px; padding: 10px 14px; border-left: 3px solid var(--accent);
+    background: var(--panel); border-radius: 0 var(--radius) var(--radius) 0; color: var(--muted); }
+  .tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin-bottom: 24px; }
+  .tile { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 14px 16px; }
+  .tile .n { font-size: 28px; font-weight: 650; font-variant-numeric: tabular-nums; }
+  .tile .k { color: var(--muted); font-size: 13px; }
+  .controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 12px; }
+  .chip { border: 1px solid var(--line); background: var(--panel); color: var(--ink); border-radius: 999px;
+    padding: 5px 12px; font: inherit; font-size: 13px; cursor: pointer; }
+  .chip[aria-pressed="true"] { background: var(--ink); color: var(--panel); border-color: var(--ink); }
+  input[type=search] { margin-left: auto; padding: 6px 10px; border: 1px solid var(--line); border-radius: 8px;
+    background: var(--panel); color: var(--ink); font: inherit; min-width: 200px; }
+  table { width: 100%; border-collapse: collapse; background: var(--panel); border: 1px solid var(--line);
+    border-radius: var(--radius); overflow: hidden; }
+  th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { font-size: 12px; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); font-weight: 600; }
+  tr:last-child td { border-bottom: 0; }
+  td.num { font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .bar { display: inline-block; width: 70px; height: 6px; background: var(--neutral-bg); border-radius: 3px;
+    margin-left: 8px; vertical-align: middle; overflow: hidden; }
+  .bar i { display: block; height: 100%; background: var(--accent); }
+  .pill { display: inline-block; padding: 2px 10px; border-radius: 999px; font-size: 13px; font-weight: 550; white-space: nowrap; }
+  .tone-good { background: var(--good-bg); color: var(--good); }
+  .tone-mid { background: var(--mid-bg); color: var(--mid); }
+  .tone-bad { background: var(--bad-bg); color: var(--bad); }
+  .tone-neutral { background: var(--neutral-bg); color: var(--neutral); }
+  .flag { color: var(--bad); font-size: 13px; }
+  a.row-link { color: inherit; text-decoration: none; font-weight: 600; }
+  a.row-link:hover { color: var(--accent); }
+  section.item { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius);
+    padding: 18px 20px; margin-top: 16px; }
+  section.item h3 { margin: 0 0 4px; font-size: 18px; display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+  .src { color: var(--muted); font-size: 13px; margin-bottom: 10px; }
+  .crit { display: grid; grid-template-columns: 230px 90px 1fr; gap: 6px 16px; padding: 10px 0;
+    border-top: 1px solid var(--line); }
+  .crit .name { font-weight: 600; }
+  .crit .w { color: var(--muted); font-size: 13px; font-weight: 400; }
+  .dots { letter-spacing: 2px; color: var(--accent); font-size: 14px; white-space: nowrap; }
+  .dots .off { color: var(--line); }
+  blockquote { margin: 0 0 6px; padding: 6px 10px; background: var(--quote); border-radius: 6px; font-size: 14px; }
+  .reason { color: var(--muted); font-size: 14px; }
+  .lists { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; margin-top: 12px; }
+  .lists h4 { margin: 0 0 4px; font-size: 13px; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); }
+  .lists ul { margin: 0; padding-left: 18px; }
+  .review { margin-top: 12px; padding: 10px 12px; border-radius: 8px; background: var(--neutral-bg); font-size: 14px; }
+  footer { margin-top: 32px; color: var(--muted); font-size: 13px; }
+  footer li { margin: 2px 0; }
+  .empty { padding: 24px; text-align: center; color: var(--muted); }
+  @media (max-width: 700px) { .crit { grid-template-columns: 1fr; } input[type=search] { margin-left: 0; width: 100%; } }
+  @media print { .controls { display: none; } body { background: #fff; } section.item { break-inside: avoid; } }
+</style>
+</head>
+<body>
+<main id="app"></main>
+<script id="harness-data" type="application/json">/*HARNESS_DATA*/</script>
+<script>
+(function () {
+  "use strict";
+  var DEMO = {
+    title: "Demo report", date: "2026-01-01", item_label: "item", decider: "you",
+    criteria: [{ id: "Q1", name: "Evidence of results", weight: 0.6 }, { id: "Q2", name: "Relevance", weight: 0.4 }],
+    decisions: ["Act", "Review", "Skip", "Needs attention"],
+    rules: ["Act when total >= 4.0", "Review when total >= 2.6", "otherwise Skip"],
+    items: [
+      { id: "a1", label: "Example A", decision: "Act", total: 4.2, summary: "Strong measured result.",
+        scores: { Q1: { score: 5, evidence: ["grew revenue 32% year on year"], reason: "Number with a reference point." },
+                  Q2: { score: 3, evidence: ["adjacent market"], reason: "Related, not identical." } },
+        review: { verdict: "confirm", confidence: "high" }, flags: [] },
+      { id: "b2", label: "Example B", decision: "Skip", total: 1.8, summary: "Claims without evidence.",
+        scores: { Q1: { score: 1, evidence: [], reason: "Only adjectives." }, Q2: { score: 3, evidence: ["same customer segment"], reason: "Relevant." } },
+        review: { verdict: "correct", confidence: "medium", notes: "Q1 lowered from 3: no number." }, flags: ["reviewer corrected"] }
+    ]
+  };
+
+  var raw = document.getElementById("harness-data").textContent.trim();
+  var data;
+  try { data = raw && raw.indexOf("HARNESS_DATA") === -1 ? JSON.parse(raw) : DEMO; } catch (e) { data = DEMO; }
+
+  var criteria = data.criteria || [];
+  var items = data.items || [];
+  var maxScore = 5;
+  items.forEach(function (it) {
+    Object.keys(it.scores || {}).forEach(function (k) { maxScore = Math.max(maxScore, +it.scores[k].score || 0); });
+  });
+  var order = (data.decisions || []).slice();
+  items.forEach(function (it) { if (order.indexOf(it.decision) === -1) order.push(it.decision); });
+
+  function esc(s) {
+    return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+  // Decisions are listed best first. First = good, last = bad, between = middle,
+  // and anything that hands the item back to a person is neutral.
+  function isNeutral(d) { return /attention|by hand|human/i.test(d); }
+  function tone(decision) {
+    if (isNeutral(decision)) return "tone-neutral";
+    var ranked = order.filter(function (d) { return !isNeutral(d); });
+    var i = ranked.indexOf(decision);
+    if (i === 0) return "tone-good";
+    if (ranked.length > 2 && i === ranked.length - 1) return "tone-bad";
+    return "tone-mid";
+  }
+  function dots(score) {
+    var on = Math.round(score), out = "";
+    for (var i = 1; i <= maxScore; i++) out += i <= on ? "●" : '<span class="off">●</span>';
+    return out;
+  }
+  function list(arr) { return (arr || []).map(function (x) { return "<li>" + esc(x) + "</li>"; }).join(""); }
+  function itemLabel(n) { var l = data.item_label || "item"; return n === 1 ? l : l + "s"; }
+
+  items.sort(function (a, b) {
+    var d = order.indexOf(a.decision) - order.indexOf(b.decision);
+    return d !== 0 ? d : (b.total || 0) - (a.total || 0);
+  });
+
+  var counts = {};
+  items.forEach(function (it) { counts[it.decision] = (counts[it.decision] || 0) + 1; });
+  var active = "all", query = "";
+
+  function overview() {
+    var rows = items.filter(visible).map(function (it, i) {
+      var pct = it.total != null ? Math.max(0, Math.min(100, (it.total / maxScore) * 100)) : 0;
+      var verdict = it.review && it.review.verdict ? it.review.verdict : "–";
+      return "<tr><td class='num'>" + (i + 1) + "</td>" +
+        "<td><a class='row-link' href='#item-" + esc(it.id) + "'>" + esc(it.label || it.id) + "</a></td>" +
+        "<td class='num'>" + (it.total != null ? (+it.total).toFixed(2) + "<span class='bar'><i style='width:" + pct + "%'></i></span>" : "–") + "</td>" +
+        "<td><span class='pill " + tone(it.decision) + "'>" + esc(it.decision) + "</span></td>" +
+        "<td>" + esc(verdict) + "</td>" +
+        "<td class='flag'>" + esc((it.flags || []).join(", ")) + "</td></tr>";
+    }).join("");
+    return rows ? "<table><thead><tr><th>#</th><th>" + esc(data.item_label || "Item") + "</th><th>Total</th><th>Recommendation</th><th>Reviewer</th><th>Flags</th></tr></thead><tbody>" + rows + "</tbody></table>"
+                : "<div class='empty'>Nothing matches.</div>";
+  }
+
+  function detail(it) {
+    var crit = criteria.map(function (c) {
+      var s = (it.scores || {})[c.id] || {};
+      var ev = (s.evidence || []).map(function (q) { return "<blockquote>“" + esc(q) + "”</blockquote>"; }).join("") ||
+               "<blockquote>No evidence quoted</blockquote>";
+      return "<div class='crit'><div class='name'>" + esc(c.id + " " + c.name) +
+        (c.weight != null ? " <span class='w'>" + Math.round(c.weight * 100) + "%</span>" : "") + "</div>" +
+        "<div><span class='dots'>" + dots(s.score || 0) + "</span> " + esc(s.score) + "</div>" +
+        "<div>" + ev + "<div class='reason'>" + esc(s.reason) + "</div></div></div>";
+    }).join("");
+    var fields = it.fields ? "<table>" + Object.keys(it.fields).map(function (k) {
+      return "<tr><th>" + esc(k) + "</th><td>" + esc(it.fields[k]) + "</td></tr>"; }).join("") + "</table>" : "";
+    var issues = (it.issues || []).length ? "<div class='lists'><div><h4>Why it needs attention</h4><ul>" + list(it.issues) + "</ul></div></div>" : "";
+    var r = it.review || {};
+    var review = r.verdict ? "<div class='review'><strong>Reviewer: " + esc(r.verdict) + "</strong>" +
+      (r.confidence ? " · confidence " + esc(r.confidence) : "") + (r.notes ? " — " + esc(r.notes) : "") +
+      ((r.corrections || []).length ? "<ul>" + r.corrections.map(function (c) {
+        return "<li>" + esc(c.criterion) + ": " + esc(c.from) + " → " + esc(c.to) + ". " + esc(c.reason) + "</li>"; }).join("") + "</ul>" : "") +
+      "</div>" : "";
+    return "<section class='item' id='item-" + esc(it.id) + "'><h3>" + esc(it.label || it.id) +
+      " <span class='pill " + tone(it.decision) + "'>" + esc(it.decision) + (it.total != null ? " · " + (+it.total).toFixed(2) : "") + "</span></h3>" +
+      "<div class='src'>" + esc(it.summary || "") + (it.source ? " · " + esc(it.source) : "") + "</div>" +
+      crit + fields + issues +
+      "<div class='lists'>" + ((it.concerns || []).length ? "<div><h4>Concerns</h4><ul>" + list(it.concerns) + "</ul></div>" : "") +
+      ((it.questions || []).length ? "<div><h4>Questions to ask</h4><ul>" + list(it.questions) + "</ul></div>" : "") + "</div>" +
+      review + "</section>";
+  }
+
+  function visible(it) {
+    if (active !== "all" && it.decision !== active) return false;
+    if (!query) return true;
+    return JSON.stringify(it).toLowerCase().indexOf(query) !== -1;
+  }
+
+  function render() {
+    var tiles = "<div class='tile'><div class='n'>" + items.length + "</div><div class='k'>" + esc(itemLabel(items.length)) + "</div></div>" +
+      order.filter(function (d) { return counts[d]; }).map(function (d) {
+        return "<div class='tile'><div class='n'>" + counts[d] + "</div><div class='k'><span class='pill " + tone(d) + "'>" + esc(d) + "</span></div></div>";
+      }).join("");
+    var chips = "<button class='chip' data-f='all' aria-pressed='" + (active === "all") + "'>All</button>" +
+      order.filter(function (d) { return counts[d]; }).map(function (d) {
+        return "<button class='chip' data-f='" + esc(d) + "' aria-pressed='" + (active === d) + "'>" + esc(d) + " (" + counts[d] + ")</button>";
+      }).join("");
+    document.getElementById("app").innerHTML =
+      "<header><h1>" + esc(data.title || "Report") + "</h1><p>" + esc(data.date || "") + "</p></header>" +
+      "<div class='note'>Recommendations are advisory and were computed from the evidence below. " +
+        esc(data.decider || "A person") + " makes every decision.</div>" +
+      "<div class='tiles'>" + tiles + "</div>" +
+      "<div class='controls'>" + chips + "<input type='search' placeholder='Search' value='" + esc(query) + "' aria-label='Search'></div>" +
+      overview() + items.filter(visible).map(detail).join("") +
+      ((data.rules || []).length ? "<footer><strong>Decision rules, first match wins</strong><ul>" + list(data.rules) + "</ul></footer>" : "");
+    Array.prototype.forEach.call(document.querySelectorAll(".chip"), function (b) {
+      b.onclick = function () { active = b.getAttribute("data-f"); render(); };
+    });
+    var s = document.querySelector("input[type=search]");
+    s.oninput = function () { query = s.value.toLowerCase(); var pos = s.selectionStart; render();
+      var n = document.querySelector("input[type=search]"); n.focus(); n.setSelectionRange(pos, pos); };
+    document.title = (data.title || "Report") + " · " + (data.date || "");
+  }
+  render();
+})();
+</script>
+</body>
+</html>

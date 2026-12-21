@@ -7,6 +7,7 @@
       "Edit(./harness/work/**)",
       "Edit(./harness/runs/**)",
       "Bash(python harness/checks/harness_kit.py:*)",
+      "PowerShell(python harness/checks/harness_kit.py:*)",
       "Agent"
     ],
     "ask": [
@@ -21,9 +22,18 @@
       "Edit(./harness/memory/work-log.json)",
       "Edit(./harness/memory/runs.jsonl)",
       "Bash(rm:*)",
+      "PowerShell(Remove-Item:*)",
+      "PowerShell(rm:*)",
+      "PowerShell(del:*)",
       "Bash(mv:*)",
+      "PowerShell(Move-Item:*)",
+      "PowerShell(mv:*)",
       "Bash(curl:*)",
+      "PowerShell(Invoke-WebRequest:*)",
+      "PowerShell(curl:*)",
       "Bash(wget:*)",
+      "PowerShell(Invoke-RestMethod:*)",
+      "PowerShell(wget:*)",
       "WebFetch",
       "WebSearch"
     ]

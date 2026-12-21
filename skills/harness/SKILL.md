@@ -19,9 +19,12 @@ Read it first.
    - **It exists:** say which layers are done and continue with the first one that is still
      `pending`. If all are done, say so and offer `/harness-status` or redoing one layer
      (e.g. `/harness-tools` after adding a tool).
-   - **It does not exist:** this is a new harness. Look around before asking anything:
-     list the top-level files, read `README*`, `CLAUDE.md`, `package.json`, `pyproject.toml`
-     or similar if present. A project that already has code is probably a `build` project.
+   - **It does not exist:** this is a new harness. Look around **before asking anything**:
+     list the project root (the current working directory), read `README*`, `CLAUDE.md`,
+     `package.json`, `pyproject.toml` or similar if present. If there is a folder of incoming items
+     (`inbox/`, `data/`, `emails/`, …), open one or two: they tell you what the work is and where
+     items arrive, so don't propose a connector for something that already lands in the project.
+     A project that already has code is probably a `build` project.
 2. Greet the person in one short paragraph, in their language:
    - what is about to happen ("six layers; the first three need your answers, the rest I
      build from them"),

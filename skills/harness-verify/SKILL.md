@@ -31,10 +31,17 @@ Write the list for this project before building anything.
 
 1. Find Python: try `python3 --version`, then `python --version` (3.8+). Store the working
    command as `"python"` in `state.json`.
-2. Copy `${CLAUDE_PLUGIN_ROOT}/kit/harness_kit.py` to `harness/checks/harness_kit.py`.
+2. Copy `${CLAUDE_PLUGIN_ROOT}/kit/harness_kit.py` to `harness/checks/harness_kit.py` (Read the
+   plugin file, Write the project copy; don't use a shell copy). It handles the work log, run log,
+   quote checks, reports and, when `scoring` is true, weighted scores and decision bands.
 3. If `scoring` is true, make sure `harness/checks/scoring.json` exists and matches
    `harness/context/rules.md` (same IDs, same scale). Then run `<python> harness/checks/harness_kit.py doctor`
    and fix anything it reports.
+   **Rules that are not scores** (routing, categories, "urgent only if…", "amount above X goes to
+   the manager"): the kit cannot express them. Write a small project-specific script,
+   `harness/checks/rules_check.py`, standard library only, that re-derives every rule-based field
+   from the result and the quotes and fails when they disagree. Give it planted-mistake test files in
+   `harness/checks/selftest/` and run them in step 4. Keep each rule traceable to a line in `rules.md`.
 4. If PDFs arrive, run `<python> -c "import pypdf"`. If it fails, tell the person:
    `pip install pypdf` (needed only for PDFs).
 5. No Python available: tell the person exact checks need Python 3 (link: python.org/downloads)

@@ -19,7 +19,8 @@ From the context, list each **need** as a verb: read the incoming items, look up
 result, notify someone, run the tests, open the app in a browser. For each need, decide:
 
 - Can it already be done with what is here (local files, git, the project's own commands)?
-  Then no new tool is needed. Say so; fewer tools means fewer risks.
+  Then no new tool is needed. Say so; fewer tools means fewer risks. In particular, if items
+  already arrive in a folder inside the project, that folder is the inbox.
 - Otherwise, pick options from `${CLAUDE_PLUGIN_ROOT}/skills/harness-tools/catalog.md`.
   Prefer, in order: a local folder or the project's own CLI → an official connector or MCP server
   from the vendor → a community server. Never suggest a tool the job does not need.
@@ -78,6 +79,8 @@ Write the limits in two places:
    `"mcp__gdrive__delete_file"`, `"Edit(./inbox/**)"`, `"Bash(rm:*)"`, `"WebFetch"`.
    Always add: deny edits to source/inbox folders and to `harness/memory/work-log.json`; ask before
    edits to `harness/context/**`, `harness/checks/scoring.json` and `harness/memory/lessons.md`.
+   Give every `Bash(...)` rule its `PowerShell(...)` twin so the limits also hold on Windows.
+   Writing this file needs the person's approval: say so before you write it.
    See `${CLAUDE_PLUGIN_ROOT}/skills/harness-tools/settings.example.json` (its `mcp__gdrive__...`
    names are illustrations; use the real tool names you see in this session).
 2. **Documented:** `harness/tools.md`, one section per tool: why it is needed, what it may do,

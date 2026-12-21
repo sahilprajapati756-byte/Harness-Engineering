@@ -3,6 +3,10 @@
 Every layer skill reads this file. It defines where a harness lives inside the person's
 project, so the layers can be built, re-run and checked independently.
 
+**Paths.** Every path below is relative to the **project root: the current working directory**.
+`harness/` is a folder inside it (`./harness/state.json`). `/harness` is the name of a command,
+never a path: do not look for a `/harness` folder anywhere else on the machine.
+
 ## Files the harness creates
 
 ```
@@ -90,5 +94,17 @@ Update `layers` and `updated` at the end of every layer. Keep other fields as fa
 4. **Show the result.** End each layer with a short list of files created or changed and
    one line on what the layer now guarantees.
 5. **No secrets in files.** Never write passwords, API keys or tokens into the harness.
-6. **Personal data stays out of git.** `harness/work/`, `harness/runs/`, `harness/reports/`,
+6. **Approvals are expected, not obstacles.** Claude Code always asks the person before anything is
+   written inside `.claude/`, and before commands not yet allowed. Before the first such step, say in
+   one line that an approval prompt is coming and what it does. If a step is refused, explain what it
+   would have done and ask again. Never work around a refusal: no staging folders, no install
+   scripts for the person to run instead, no execution-policy bypasses.
+7. **Copy plugin files with Read and Write.** To put a template or the kit into the project, read the
+   plugin file with the Read tool and write the project copy with the Write tool. Shell copy commands
+   that touch the plugin folder are flagged as sensitive and differ between systems.
+8. **Every shell rule needs a Windows twin.** On Windows, Claude Code may run commands through
+   PowerShell instead of Bash. Each `Bash(<command>:*)` permission rule gets a matching
+   `PowerShell(<command>:*)` rule (for example `PowerShell(python harness/checks/harness_kit.py:*)`),
+   and each denied Bash command gets its PowerShell equivalent (`rm` → `PowerShell(Remove-Item:*)`).
+9. **Personal data stays out of git.** `harness/work/`, `harness/runs/`, `harness/reports/`,
    `harness/memory/work-log.json` and `harness/memory/runs.jsonl` go in `.gitignore`.

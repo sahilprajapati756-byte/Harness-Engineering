@@ -114,10 +114,16 @@ class Project:
             return str(p.resolve())
 
 
+def write_text_lf(path: Path, text: str) -> None:
+    # Path.write_text only accepts newline= from Python 3.10
+    with path.open("w", encoding="utf-8", newline="\n") as f:
+        f.write(text)
+
+
 def write_json_atomic(path: Path, data: Any) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     tmp = path.with_name(path.name + ".tmp")
-    tmp.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8", newline="\n")
+    write_text_lf(tmp, json.dumps(data, indent=2, ensure_ascii=False) + "\n")
     os.replace(tmp, path)
 
 
@@ -840,7 +846,7 @@ def _extract_into(p: Project, path: Path, sha: str) -> Dict[str, Any]:
     except KitError as exc:
         return {"error": str(exc)}
     out.parent.mkdir(parents=True, exist_ok=True)
-    out.write_text(text, encoding="utf-8", newline="\n")
+    write_text_lf(out, text)
     return {"text": p.rel(out), "chars": len(text)}
 
 
@@ -925,7 +931,7 @@ def cmd_report(a) -> int:
         text = render_markdown(data)
     out = Path(a.out) if a.out else p.reports_dir / f"{day}.{fmt}"
     out.parent.mkdir(parents=True, exist_ok=True)
-    out.write_text(text, encoding="utf-8", newline="\n")
+    write_text_lf(out, text)
     write_json_atomic(p.runs_dir / day / "data.json", data)
     summary = {"report": p.rel(out), "items": len(data["items"]), "counts": data["counts"],
                "needs_attention": data["counts"].get("Needs attention", 0),
@@ -939,7 +945,7 @@ def cmd_render(a) -> int:
     text = inject(Path(a.template).read_text(encoding="utf-8"), data)
     out = Path(a.out)
     out.parent.mkdir(parents=True, exist_ok=True)
-    out.write_text(text, encoding="utf-8", newline="\n")
+    write_text_lf(out, text)
     emit({"out": str(out)}, a.json, f"Wrote {out}")
     return 0
 

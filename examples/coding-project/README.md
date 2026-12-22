@@ -1,7 +1,8 @@
 # Example: coding project (a `build` harness)
 
 What `/harness` adds to an existing codebase: a small task-tracking web API (Node.js, Express,
-PostgreSQL). The application code itself is not included; these are the files the harness adds.
+PostgreSQL). It was written by hand as a reference. The application code is not included; these are the
+files the harness adds.
 
 | Layer | Files |
 |---|---|
@@ -13,4 +14,5 @@ PostgreSQL). The application code itself is not included; these are the files th
 | 6 Automation | skipped: work starts from a person's request |
 
 Every task is started with `/do-task <what to do>` and ends with a summary in the same format:
-see [`harness/reports/2026-12-21-due-date-filter.md`](harness/reports/2026-12-21-due-date-filter.md).
+see [`harness/reports/2026-12-21-due-date-filter.md`](harness/reports/2026-12-21-due-date-filter.md)
+(an illustrative summary, not output from a real run).

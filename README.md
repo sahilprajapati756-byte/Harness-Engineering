@@ -17,10 +17,10 @@ project, answer a few questions, and Claude builds the six layers around your wo
 In Claude Code:
 
 ```
-/plugin install harness-engineering --marketplace OWNER/harness-engineering
+/plugin install harness-engineering --marketplace sahilprajapati756-byte/Harness-Engineering
 ```
 
-<sub>Older Claude Code versions: `/plugin marketplace add OWNER/harness-engineering`, then `/plugin install harness-engineering@harness-engineering`.</sub>
+<sub>Older Claude Code versions: `/plugin marketplace add sahilprajapati756-byte/Harness-Engineering`, then `/plugin install harness-engineering@harness-engineering`.</sub>
 
 Then open any project folder and run:
 
@@ -63,7 +63,10 @@ your-project/
     └── reports/                   every result, in the same format
 ```
 
-## Two finished examples
+## Two worked examples
+
+Both were written by hand to show what a finished harness looks like. Their people, projects and results
+are fictional.
 
 | | [Résumé screener](examples/resume-screener/) | [Coding project](examples/coding-project/) |
 |---|---|---|
@@ -74,9 +77,9 @@ your-project/
 | Memory | already-screened files are skipped; `/calibrate` turns disagreements into approved rules | decisions log; `/calibrate` for repeated mistakes |
 | Automation | weekday mornings, after manual runs are trusted | none |
 
-In the résumé example's sample run, the code check caught an **invented quote** ("exceeded quota by
-40%" is not in the résumé), and the verifier corrected a score given for an unmeasured claim. That one
-correction moved an applicant from *Shortlist* (4.10) to *Maybe* (3.60).
+The résumé example's scores and reviewer verdicts are illustrative; its totals, recommendations and quote
+checks come from running the real check kit on them. It shows why the verifier matters: correcting one
+score given for an unmeasured claim moves an applicant from *Shortlist* (4.10) to *Maybe* (3.60).
 
 ## All commands
 
@@ -115,7 +118,7 @@ correction moved an applicant from *Shortlist* (4.10) to *Maybe* (3.60).
 .claude-plugin/       plugin and marketplace manifests, icon
 skills/               /harness, the six layer skills, /harness-status, /calibrate (+ their templates)
 kit/harness_kit.py    the exact-check kit copied into projects (single file, standard library only)
-examples/             two finished harnesses
+examples/             two worked examples
 docs/                 the six layers in depth
 tests/                kit and plugin structure tests
 ```

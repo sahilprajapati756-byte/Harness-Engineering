@@ -1,6 +1,6 @@
 ---
 name: screen-resumes
-description: Score new résumés in inbox/ against the rubric with verbatim evidence, have each one independently verified, and write today's dashboard. Use when asked to screen, review or process applications or résumés.
+description: Score new résumés in inbox/ against the rubric with verbatim evidence, have each one independently verified, and write today's dashboard. Use whenever the person wants applications or résumés screened, reviewed or processed, even without typing a command.
 ---
 
 # Screen résumés
@@ -60,8 +60,10 @@ After two failed attempts leave it: the report lists it under "Needs attention".
 
 ## 5. Independent review
 
-For each item that passed, use the **verifier** agent with only these paths: the result file, its
-text file, `harness/context/rules.md`, `harness/memory/lessons.md`. Never pass your own reasoning.
+For each item that passed, start the **verifier** agent (`harness-engineering:verifier`) with only these
+paths: the result file, its text file, `harness/checks/checklist.md`, `harness/context/rules.md`,
+`harness/memory/lessons.md`. Never pass your own reasoning. If that agent is not available, give the same
+paths to another read-only agent and tell it to follow the checklist.
 
 Save its JSON reply in the result file as `"review"`. Then:
 - `confirm`: done.

@@ -53,6 +53,32 @@ class ProjectCase(unittest.TestCase):
         return code, out.getvalue()
 
 
+class SetupTests(ProjectCase):
+    def test_install_copies_the_kit_exactly(self):
+        self.assertEqual(self.run_kit("install")[0], 0)
+        self.assertEqual((self.root / "harness/checks/harness_kit.py").read_bytes().replace(b"\r\n", b"\n"),
+                         (ROOT / "kit/harness_kit.py").read_bytes().replace(b"\r\n", b"\n"))
+        self.assertIn("up to date", self.run_kit("install")[1])
+
+    def test_install_refuses_outside_a_harness(self):
+        os.chdir(self.tmp)
+        self.assertEqual(self.run_kit("install")[0], 2)
+
+    def test_selftest_catches_an_invented_quote_with_and_without_scoring(self):
+        before = sorted(self.root.rglob("*"))
+        self.assertEqual(self.run_kit("selftest", "inbox/rohan-mehta.txt")[0], 0)
+        self.assertEqual(sorted(self.root.rglob("*")), before)
+        (self.root / "harness/checks/scoring.json").unlink()
+        self.assertEqual(self.run_kit("selftest", "inbox/rohan-mehta.txt")[0], 0)
+
+    def test_selftest_fails_when_the_quote_check_is_broken(self):
+        real, kit.find_quote = kit.find_quote, lambda quote, source: (True, "")
+        try:
+            self.assertEqual(self.run_kit("selftest", "inbox/rohan-mehta.txt")[0], 1)
+        finally:
+            kit.find_quote = real
+
+
 class ScoringTests(ProjectCase):
     def test_worked_example_from_the_video(self):
         sc = self.p.scoring

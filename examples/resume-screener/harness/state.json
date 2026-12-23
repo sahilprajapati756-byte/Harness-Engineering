@@ -1,8 +1,11 @@
 {
-  "version": 1,
+  "version": 2,
+  "setup": "complete",
+  "goal": "Know each morning which applicants to call, from the 15 to 20 applications that arrive every day",
   "project": "Résumé screener for admissions advisors",
   "kind": "repeating",
   "decider": "The hiring manager",
+  "target": "report",
   "job_command": "screen-resumes",
   "item_label": "applicant",
   "inbox": "Local folder inbox/ (in production: a Google Drive for desktop synced folder)",
@@ -16,8 +19,9 @@
     "output": "done",
     "verification": "done",
     "memory": "done",
-    "automation": "pending"
+    "automation": "skipped"
   },
-  "notes": "automation: waiting until the manual runs have been trusted for a week",
+  "waiting_for": [],
+  "notes": "automation: suggest weekday mornings after the manual runs have been trusted for a week",
   "updated": "2026-12-20"
 }

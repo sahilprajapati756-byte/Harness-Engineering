@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The harness wheel</title>
+<style>
+:root{color-scheme:light;--red:#e10600;--ink:#14171c}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;min-height:100vh;color:var(--ink);font:17px/1.5 'Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;background:linear-gradient(135deg,#e9ecf0,#b9c0ca) fixed;display:grid;place-items:center}
+main{width:100%;max-width:1160px;padding:24px max(16px,4vw);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center}
+svg{width:100%;height:auto;display:block;overflow:visible;touch-action:manipulation}
+.seg{cursor:pointer}
+.seg path,.seg circle,.seg ellipse{transition:fill .25s,stroke .25s}
+.seg>path{fill:#f4f6f8;stroke:#fff;stroke-width:1.5}
+.ic{fill:none;stroke:var(--ink);stroke-width:2.8;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
+.seg.on>path{fill:var(--red);stroke:var(--red)}.seg.on .ic{stroke:#fff}
+svg text{font-family:inherit}
+h1{font-size:clamp(38px,5.4vw,60px);line-height:1.05;margin:0 0 4px;font-weight:800;letter-spacing:-.02em}
+.q{font-size:21px;font-weight:600;margin:0 0 20px}
+dt{font-weight:700;margin-top:14px}dd{margin:2px 0 0;max-width:34em}
+.car dt{color:#b00500}
+#info{min-height:23.5em}
+nav{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+button{font:inherit;font-size:15px;min-height:44px;padding:0 14px;border:1px solid #6d7581;border-radius:8px;background:#f4f6f8;color:var(--ink);cursor:pointer}
+button[aria-pressed=true]{background:var(--red);border-color:var(--red);color:#fff;font-weight:600}
+button:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+@media(max-width:720px){main{grid-template-columns:minmax(0,1fr)}.w{max-width:400px;width:100%;margin:auto}#info{min-height:22em}}
+</style>
+</head>
+<body>
+<main>
+<div class="w"><svg viewBox="-238 -238 476 476" aria-hidden="true"><defs><radialGradient id="ball" cx=".36" cy=".28" r=".85"><stop stop-color="#fff"/><stop offset=".45" stop-color="#cdd2d9"/><stop offset="1" stop-color="#8d95a1"/></radialGradient></defs><g id="ring"><g class="seg" data-i="0"><path transform="rotate(0)" d="M198.65 -107.76A226 226 0 0 1 198.65 107.76L118.93 61.74A134 134 0 0 0 118.93 -61.74Z"/><g class="ic" data-x="180.0" data-y="0.0" transform="translate(180.0 0.0)"><path d="M-26 0Q0-27 26 0Q0 27-26 0Z"/><circle r="9"/></g></g><g class="seg" data-i="1"><path transform="rotate(60)" d="M198.65 -107.76A226 226 0 0 1 198.65 107.76L118.93 61.74A134 134 0 0 0 118.93 -61.74Z"/><g class="ic" data-x="90.0" data-y="155.9" transform="translate(90.0 155.9)"><path transform="rotate(-45)" d="M-5-4V19a5 5 0 0 0 10 0V-4A12 12 0 0 0 7-25V-14L0-10L-7-14V-25A12 12 0 0 0-5-4Z"/></g></g><g class="seg" data-i="2"><path transform="rotate(120)" d="M198.65 -107.76A226 226 0 0 1 198.65 107.76L118.93 61.74A134 134 0 0 0 118.93 -61.74Z"/><g class="ic" data-x="-90.0" data-y="155.9" transform="translate(-90.0 155.9)"><path d="M-18-24H18V24H-18ZM-9-11H9M-9 0H9M-9 11H3"/></g></g><g class="seg" data-i="3"><path transform="rotate(180)" d="M198.65 -107.76A226 226 0 0 1 198.65 107.76L118.93 61.74A134 134 0 0 0 118.93 -61.74Z"/><g class="ic" data-x="-180.0" data-y="0.0" transform="translate(-180.0 0.0)"><circle cx="-5" cy="-5" r="16"/><path d="M7 7L23 23"/></g></g><g class="seg" data-i="4"><path transform="rotate(240)" d="M198.65 -107.76A226 226 0 0 1 198.65 107.76L118.93 61.74A134 134 0 0 0 118.93 -61.74Z"/><g class="ic" data-x="-90.0" data-y="-155.9" transform="translate(-90.0 -155.9)"><ellipse cy="-17" rx="19" ry="7"/><path d="M-19-17V17C-19 27 19 27 19 17V-17M-19 0C-19 10 19 10 19 0"/></g></g><g class="seg" data-i="5"><path transform="rotate(300)" d="M198.65 -107.76A226 226 0 0 1 198.65 107.76L118.93 61.74A134 134 0 0 0 118.93 -61.74Z"/><g class="ic" data-x="90.0" data-y="-155.9" transform="translate(90.0 -155.9)"><circle r="23"/><path d="M0-14V0L9 7"/></g></g></g><circle r="124" fill="none" stroke="#fff" stroke-width="1.5"/><circle r="112" fill="none" stroke="#fff" stroke-opacity=".7"/><circle r="102" fill="url(#ball)"/><g transform="translate(-2 -14)"><g fill="none" stroke="#14171c" stroke-width="2.6"><circle r="13"/><circle cx="-12" cy="-39" r="10"/><circle cx="37" cy="9" r="10"/><circle cx="-25" cy="33" r="10"/><path d="M-4-12L-9-29M13 3L27 7M-8 10L-18 25"/></g></g><text y="58" text-anchor="middle" font-size="19" font-weight="700" fill="#14171c">AI model</text></svg></div>
+<div>
+<div id="info"><h1 id="n"></h1><p class="q" id="q"></p><dl><div><dt>What it is</dt><dd id="what"></dd></div><div><dt>What it will do for you</dt><dd id="do"></dd></div><div class="car"><dt>In a race car</dt><dd id="car"></dd></div></dl></div>
+<nav id="nav" aria-label="The six layers"></nav>
+</div>
+</main>
+<script>
+{
+const D=[{"n": "Context", "q": "What the AI knows", "what": "Everything the AI must know about your project: the goal, who it is for, what great looks like and what must never happen.", "do": "Asks you simple questions with suggested answers, then writes it all down. New chats read it, so you don’t have to explain again.", "car": "The race briefing. The driver knows the track, the weather and the plan before the engine starts."}, {"n": "Tools", "q": "What the AI can use", "what": "The apps, plugins and files the AI may use, and the limits on what it may change.", "do": "Tells you what you already have, what is missing and why. You approve every new tool before it is connected.", "car": "Steering, brakes, radio and track limits. Power is only useful when you can control it."}, {"n": "Output", "q": "What a great result looks like", "what": "The result you want, agreed before the work starts.", "do": "Shows you samples and lets you choose: a quick demo, a pilot or the full app.", "car": "The finish line. Everyone in the team knows what winning means before the race begins."}, {"n": "Verification", "q": "How the work gets checked", "what": "An independent checker that did not do the work, so it looks with fresh eyes.", "do": "Compares the work with what you asked for and asks for proof before it is called done.", "car": "The pit wall. Engineers watch the data and spot the problem the driver can’t see."}, {"n": "Memory", "q": "What the AI remembers", "what": "The decisions made, the work finished and the lessons learned.", "do": "Keeps its own record of the work. When you correct a mistake, it suggests a lesson and saves it only if you say yes.", "car": "Data from every past lap. The team never starts the next race from zero."}, {"n": "Automation", "q": "When the AI runs by itself", "what": "A schedule for work that comes back every day or every week.", "do": "Suggests a schedule only after the work runs well by hand. If you are building an app, this layer is skipped.", "car": "The start lights. The car leaves the grid on the signal, once it is ready to race."}], $=id=>document.getElementById(id), ring=$('ring');
+const segs=[...ring.querySelectorAll('.seg')], ics=segs.map(s=>s.querySelector('.ic'));
+const still=matchMedia('(prefers-reduced-motion: reduce)');
+let angle=0, last=0, shown=-1, hover=-1, pinned=-1;
+D.forEach((l,i)=>{const b=document.createElement('button');b.type='button';b.textContent=l.n;b.onclick=()=>pin(i);$('nav').append(b)});
+const btns=[...$('nav').children];
+function show(i){ if(i===shown)return; shown=i;
+  for(const k of ['n','q','what','do','car']) $(k).textContent=D[i][k];
+  segs.forEach((s,j)=>s.classList.toggle('on',j===i)); btns.forEach((b,j)=>b.setAttribute('aria-pressed',j===i)); }
+function pin(i){ pinned=pinned===i?-1:i; show(i); }
+segs.forEach((s,i)=>{
+  s.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse'){hover=i;show(i)}});
+  s.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse')hover=-1});
+  s.addEventListener('click',()=>pin(i)); });
+document.addEventListener('click',e=>{if(!e.target.closest('.seg,button,#info'))pinned=-1});
+function frame(t){ const dt=Math.min(t-last,100); last=t;
+  // The ring always turns, but waits while a mouse is on a part so the part doesn't slip away.
+  if(!still.matches&&hover<0) angle=(angle+dt*360/42000)%360;
+  ring.setAttribute('transform',`rotate(${-angle})`);
+  ics.forEach(g=>g.setAttribute('transform',`translate(${g.dataset.x} ${g.dataset.y}) rotate(${angle})`));
+  if(hover<0&&pinned<0) show(Math.round(angle/60)%6);
+  requestAnimationFrame(frame); }
+show(0); requestAnimationFrame(frame);
+}
+</script>
+</body>
+</html>

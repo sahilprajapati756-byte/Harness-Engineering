@@ -5,7 +5,7 @@ disable-model-invocation: true
 argument-hint: "<report date or task> <what was wrong>"
 ---
 
-# /calibrate — learn from a mistake, safely
+# /calibrate: learn from a mistake, safely
 
 The owner disagrees with a result. Find out **why** the harness disagreed with them, propose a
 **general** rule, and show its full effect before it becomes policy. This changes what future runs

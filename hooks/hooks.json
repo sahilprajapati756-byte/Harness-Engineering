@@ -1,0 +1,51 @@
+{
+  "description": "Finish the harness first, then review every change. Does nothing in projects without a harness.",
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "echo --% >/dev/null;: ' | out-null\n<#'\n[ -f \"$CLAUDE_PROJECT_DIR/harness/state.json\" ] || { cat >/dev/null; exit 0; }\nset -- session\n. \"${CLAUDE_PLUGIN_ROOT}/hooks/harness.sh\"\n#>\nif ([IO.File]::Exists(\"$env:CLAUDE_PROJECT_DIR/harness/state.json\")) { & ([scriptblock]::Create([IO.File]::ReadAllText(\"${CLAUDE_PLUGIN_ROOT}/hooks/harness.ps1\"))) session }",
+            "timeout": 15
+          }
+        ]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "Write|Edit|MultiEdit|NotebookEdit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "echo --% >/dev/null;: ' | out-null\n<#'\n[ -f \"$CLAUDE_PROJECT_DIR/harness/state.json\" ] || { cat >/dev/null; exit 0; }\nset -- guard\n. \"${CLAUDE_PLUGIN_ROOT}/hooks/harness.sh\"\n#>\nif ([IO.File]::Exists(\"$env:CLAUDE_PROJECT_DIR/harness/state.json\")) { & ([scriptblock]::Create([IO.File]::ReadAllText(\"${CLAUDE_PLUGIN_ROOT}/hooks/harness.ps1\"))) guard }",
+            "timeout": 15
+          }
+        ]
+      }
+    ],
+    "SubagentStop": [
+      {
+        "matcher": "verifier$",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "echo --% >/dev/null;: ' | out-null\n<#'\n[ -f \"$CLAUDE_PROJECT_DIR/harness/state.json\" ] || { cat >/dev/null; exit 0; }\nset -- reviewed\n. \"${CLAUDE_PLUGIN_ROOT}/hooks/harness.sh\"\n#>\nif ([IO.File]::Exists(\"$env:CLAUDE_PROJECT_DIR/harness/state.json\")) { & ([scriptblock]::Create([IO.File]::ReadAllText(\"${CLAUDE_PLUGIN_ROOT}/hooks/harness.ps1\"))) reviewed }",
+            "timeout": 15
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "echo --% >/dev/null;: ' | out-null\n<#'\n[ -f \"$CLAUDE_PROJECT_DIR/harness/state.json\" ] || { cat >/dev/null; exit 0; }\nset -- stop\n. \"${CLAUDE_PLUGIN_ROOT}/hooks/harness.sh\"\n#>\nif ([IO.File]::Exists(\"$env:CLAUDE_PROJECT_DIR/harness/state.json\")) { & ([scriptblock]::Create([IO.File]::ReadAllText(\"${CLAUDE_PLUGIN_ROOT}/hooks/harness.ps1\"))) stop }",
+            "timeout": 15
+          }
+        ]
+      }
+    ]
+  }
+}

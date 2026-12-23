@@ -1,25 +1,22 @@
-## Task summary · {{short task title}}
+## {{stage or task, in a few words}}: {{done / partly done / blocked}}
 
-**Asked:** {{the request, in one sentence}}
-**Result:** {{done / partly done / blocked}} — {{one sentence}}
+**You asked for:** {{the request, in their words}}
+**You now have:** {{what they can see or do now, in one or two sentences}}
+**Try it:** {{the link, file or command, and what to click first}}
 
-### What changed
+| Proof | How it was checked | Result |
+|---|---|---|
+| {{what must work}} | {{command or what you did in the app}} | {{real result}} |
+| Independent review | the verifier | {{confirm / corrected: what / needs you: what}} |
+
+**Not done yet or uncertain:** {{open points, drafts waiting for someone, or "nothing"}}
+
+**Next:** {{one question}}
+
+<details><summary>What changed</summary>
+
 | File | Change |
 |---|---|
 | `{{path}}` | {{what and why, one line}} |
 
-### Proof
-| Check | Command / evidence | Result |
-|---|---|---|
-| Tests | `{{test command}}` | {{passed N / failed N}} |
-| Lint / types / build | `{{command}}` | {{result}} |
-| Behaviour | {{how it was demonstrated: request/response, screenshot, output}} | {{result}} |
-
-### Reviewer
-{{verdict}}: {{notes}}
-
-### Not done / risks
-- {{anything left, assumptions made, follow-ups}}
-
-### Decisions
-- {{decision and reason, also appended to harness/memory/decisions.md}}
+</details>

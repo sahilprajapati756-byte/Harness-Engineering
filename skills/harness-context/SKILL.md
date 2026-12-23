@@ -1,89 +1,109 @@
 ---
 name: harness-context
-description: Layer 1 of a harness. Interviews the project owner and writes CLAUDE.md plus harness/context/ (brief, rules for judging good work, a good example with a do-not-copy list). Use when building or redoing the context layer, or when Claude keeps misunderstanding what good work means in this project.
+description: Layer 1 of a harness. Asks the project owner simple questions with suggested answers, shows one page of what it understood, and writes CLAUDE.md plus harness/context/ (their answers, brief, rules for good work, a good example). Use when building or redoing the context layer, or when Claude keeps misunderstanding what good work means in this project.
 ---
 
-# Layer 1 · Context — the race briefing
+# Layer 1 · Context: the race briefing
 
-Before a driver goes out, the team briefs them: the objective, the track, the conditions, the
-constraints, the strategy. This layer gives Claude the same thing, written down, so every session
-starts from the same understanding instead of guessing.
+The fastest driver still loses without knowing the track. This layer gives every future session the same
+briefing, written down once, so the person does not have to explain the project again.
 
-Read `${CLAUDE_PLUGIN_ROOT}/skills/harness/reference/project-layout.md` first.
+Read `${CLAUDE_PLUGIN_ROOT}/skills/harness/reference/project-layout.md` first. If there is no
+`harness/state.json` yet, create it with `"setup": "in_progress"` before asking anything.
 
 ## 1. Learn what you can without asking
 
-- Read `harness/state.json`, `CLAUDE.md`, `README*` and existing `harness/context/*` if present.
-- For a codebase: identify language, framework, test command, folder structure and conventions
-  from the files themselves. Do not ask what you can read.
-- Decide a provisional **kind**: `repeating` or `build` (see the layout reference). Confirm it
-  with the person in plain words: "It sounds like the same kind of item arrives again and again,
-  and each one needs the same treatment. Is that right?"
+- Read `state.json` (the goal may already answer the first question), `CLAUDE.md`, `README*` and any
+  `harness/context/*`.
+- If there is code: find the language, framework, test command, structure and conventions yourself.
+- If there is a folder of incoming items (`inbox/`, `data/`, …), open one or two. They show what the
+  work is and where items arrive.
+- Decide the likely **kind**: `repeating` (the same kind of item keeps arriving) or `build` (making or
+  changing something). Usually their goal makes it obvious; then just say it, do not ask.
 
-## 2. Interview
+## 2. Ask
 
-Ask in small rounds (2–4 questions per message). Offer a default or an example answer with each
-question so the person can reply "yes" or "you decide". Use their language. Skip any question
-already answered. Use `${CLAUDE_PLUGIN_ROOT}/skills/harness-context/interview.md` for the question
-bank and for how to turn vague answers into usable rules.
+Use the question bank in `${CLAUDE_PLUGIN_ROOT}/skills/harness-context/interview.md`. Two or three short
+rounds are enough for most projects. After each round, add their words to `harness/context/answers.md`.
 
-Minimum you must end up knowing:
+**Existing project?** Read it first, tell them in two or three lines what you see, then ask the most
+useful question there is: **"What went wrong so far, or what keeps annoying you?"** Every answer becomes
+a rule and later a line in the verifier's checklist.
 
-| For every project | `repeating` also needs | `build` also needs |
+By the end you must know:
+
+| Every project | `repeating` also | `build` also |
 |---|---|---|
-| What the work is and the goal | What one item is and where items arrive | Stack, structure, how to run and test it |
-| Who uses the result, and **who decides** | 3–6 criteria for judging an item, in order of importance | What "done" means for a task |
-| What a great result looks like (an example) | What earns a high, middle and low score for each | Conventions to follow, things never to touch |
-| What must never influence the result or never happen | Whether items need a recommendation (e.g. shortlist / maybe / no) | Who reviews changes |
+| The goal, and the problem it solves | What one item is and where items arrive | The main thing a user does, step by step |
+| Who uses the result, and **what they expect** | 3–6 things that decide if an item is good, in order | What must exist first, and what can wait |
+| **What a great result looks like** | What earns a high, middle and low score | How it is run and tested, or that you choose |
+| **What must never happen** | Whether items end in a recommendation | What must never be touched |
+| Who decides | | |
+
+If they are in a hurry, follow the fast path in the `harness` skill: draft what you can, mark it
+`(draft — confirm)`, and never invent a fact as if they said it. Prices, rates, legal rules and
+customer data are always drafts until someone confirms them.
 
 ## 3. Turn answers into rules
 
-Vague answers become checkable rules. For each criterion or standard, write:
+Vague answers become checkable rules. For each standard or criterion write:
 
 - the **question to ask of the evidence** ("Can we see a measured result and what it was measured against?"),
-- what earns each level, with a concrete example of the top level ("a number with a reference point, e.g. '120% of target'"),
-- the **evidence rule**: every judgement above the lowest level must point to the exact words,
-  line, file or test that proves it. No evidence, lowest level.
+- what earns each level, with a concrete example of the top level,
+- the **evidence rule**: every judgement above the lowest level points to the exact words, line, file or
+  test that proves it. No evidence, lowest level;
 - the **tie rule**: between two plausible levels, choose the lower.
 
 For `repeating` projects that need scores and recommendations:
 
 - Scale: 1, 3, 5 unless the person wants otherwise. Fewer levels mean more consistent scoring.
-- Weights: ask which criteria matter most; turn "high / medium / low" into weights that add up
-  to 1 and show them. Let the person adjust.
+- Weights: turn "most important first" into weights that add up to 1 and show them.
 - Decision rules: propose thresholds from the weights (e.g. shortlist at 3.8+ with the two most
-  important criteria at least 3; reject below 3.0 or if the most important criterion is 1), show
-  two or three worked examples, and let the person adjust.
+  important criteria at least 3; reject below 3.0 or if the most important criterion is 1), and show
+  two or three worked examples.
 - Write these to `harness/checks/scoring.json` using the format in
   `${CLAUDE_PLUGIN_ROOT}/kit/scoring.example.json`. Set `"scoring": true` in `state.json`.
 
 ## 4. The example, with limits
 
-Ask for one strong real example (anonymised if it contains personal data), or draft one from the
-interview and ask if it is realistic. Then ask: "What in this example is incidental — true of it,
-but not a requirement?" (the company, the city, the tool, the wording style, the length). Write
-those under **Do not copy**. A model imitates whatever stands out; this tells it what to ignore.
+Ask for one strong real example (anonymised if it has personal data), an app or site they like, or draft
+one yourself and ask if it is realistic. Then note what is incidental in it: the company, the colours,
+the length, the style. Write those under **Do not copy**. A model imitates whatever stands out.
 
 ## 5. Write the files
 
-Use the templates in `${CLAUDE_PLUGIN_ROOT}/skills/harness-context/templates/`:
+Templates are in `${CLAUDE_PLUGIN_ROOT}/skills/harness-context/templates/`:
 
 | Write | From template |
 |---|---|
+| `harness/context/answers.md` | no template: one heading per round, the question in short, their words |
 | `harness/context/brief.md` | `brief.md` |
 | `harness/context/rules.md` | `rules-repeating.md` or `rules-build.md` |
 | `harness/context/good-example.md` | `good-example.md` |
 | `CLAUDE.md` (between the harness markers) | `claude-section.md` |
 
-The CLAUDE.md section must stay short (under ~60 lines): what the job is, where every file lives,
-the core rules, the boundaries, and the line that says who decides. Detail belongs in
-`harness/context/`.
+Keep the CLAUDE.md section under about 60 lines. Detail belongs in `harness/context/`. The job command
+is chosen in Layer 3; use `do-task` for `build` until then.
 
-Create `harness/state.json` (or update it) with `project`, `kind`, `decider`, `item_label`,
-`scoring`, and `layers.context = "done"`.
+## 6. "Here's what I understood. Correct?"
 
-## 6. Confirm
+Show **one page** in plain words, and wait for the answer:
 
-Show a compact summary: the goal, who decides, the criteria or standards (one line each), the
-do-not-copy list and the never-do list. Ask: "Is anything wrong or missing?" Fix what they say,
-then report the files written.
+```
+Here's what I understood
+
+You want        <the goal>
+For             <who uses it, and what they expect>
+A great result  <in one or two lines they would recognise>
+It must never   <the never list>
+You decide      <what>; I decide <what they left to you>
+I assumed       <every draft or guess, or leave this line out>
+Waiting for     <what only someone else can confirm, or leave this line out>
+
+Is this correct, or is something wrong or missing?
+```
+
+Fix what they say and show only the changed lines. Their yes is the proof for this layer: write it in
+`answers.md`, update `state.json` (`project`, `goal`, `kind`, `decider`, `waiting_for`, and for repeating
+work `item_label` and `scoring`) and set `layers.context = "done"`. On the fast path this page goes in the
+same message as the tools and the output choice.

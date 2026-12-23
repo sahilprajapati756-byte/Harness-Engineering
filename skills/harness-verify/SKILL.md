@@ -1,29 +1,27 @@
 ---
 name: harness-verify
-description: Layer 4 of a harness. Builds the project's verification from layers 1-3 - exact code checks (via the optional kit or the project's own test commands) plus a personalised, read-only verifier agent with a fresh context - and proves the checks catch a planted mistake. Use when building or redoing the verification layer.
+description: Layer 4 of a harness. Writes the project's checklist, sets up exact code checks, and has the plugin's independent verifier do its first real job - comparing the harness with what the person actually said - before it is called active. Use when building or redoing the verification layer, or when mistakes get through.
 ---
 
-# Layer 4 · Verification — the pit wall
+# Layer 4 · Verification: the pit wall
 
-The driver cannot see everything from the cockpit. Engineers on the pit wall watch telemetry, lap
-times and tyre temperatures, and say when something is wrong. If the same Claude that did the work
-also checks it, it will mostly agree with itself. This layer adds an independent checker, and
-hands anything exact to code.
+The driver cannot see everything from the cockpit. If the same Claude that did the work also checks it, it
+will mostly agree with itself. The plugin ships one independent, read-only checker, the agent
+`harness-engineering:verifier`. This layer teaches it your project and **puts it to work once**, so
+"active" means it has really run.
 
 Read `${CLAUDE_PLUGIN_ROOT}/skills/harness/reference/project-layout.md`, `harness/state.json`,
-`harness/context/*`, `harness/tools.md`, `harness/output/spec.md` and the job skill in
-`.claude/skills/<job_command>/SKILL.md`. Layers 1–3 must be done. This layer asks no questions;
-it shows a summary at the end.
+`harness/context/*`, `harness/tools.md`, `harness/output/spec.md` and
+`.claude/skills/<job_command>/SKILL.md`. Layers 1 to 3 must be done. This layer asks no questions unless
+the verifier finds something only the person can answer.
 
-## 1. Split the checks: code vs judgement
+## 1. Split the checks
 
 | If the check is… | It is done by |
 |---|---|
-| exact (arithmetic, thresholds, allowed values, a quote exists, a file was already processed, tests pass) | code |
-| a judgement (does this real quote earn this score, is this change what was asked, what was missed) | the verifier agent |
-| not covered by any rule | escalated to the person |
-
-Write the list for this project before building anything.
+| exact (arithmetic, thresholds, allowed values, a quote exists, tests pass) | code |
+| a judgement (is this what was asked, does this proof hold, what was missed) | the verifier |
+| not covered by any rule | the person |
 
 ## 2. Code checks
 
@@ -31,8 +29,9 @@ Write the list for this project before building anything.
 
 1. Find Python: try `python3 --version`, then `python --version` (3.8+). Store the working
    command as `"python"` in `state.json`.
-2. Copy `${CLAUDE_PLUGIN_ROOT}/kit/harness_kit.py` to `harness/checks/harness_kit.py` (Read the
-   plugin file, Write the project copy; don't use a shell copy). It handles the work log, run log,
+2. Copy the kit into the project with its own command, from the project root:
+   `<python> "${CLAUDE_PLUGIN_ROOT}/kit/harness_kit.py" install`. Do not retype it. Only if that command is
+   refused, Read the plugin file and Write `harness/checks/harness_kit.py`. It handles the work log, run log,
    quote checks, reports and, when `scoring` is true, weighted scores and decision bands.
 3. If `scoring` is true, make sure `harness/checks/scoring.json` exists and matches
    `harness/context/rules.md` (same IDs, same scale). Then run `<python> harness/checks/harness_kit.py doctor`
@@ -41,53 +40,62 @@ Write the list for this project before building anything.
    the manager"): the kit cannot express them. Write a small project-specific script,
    `harness/checks/rules_check.py`, standard library only, that re-derives every rule-based field
    from the result and the quotes and fails when they disagree. Give it planted-mistake test files in
-   `harness/checks/selftest/` and run them in step 4. Keep each rule traceable to a line in `rules.md`.
+   `harness/checks/selftest/` and run them in step 3. Keep each rule traceable to a line in `rules.md`.
 4. If PDFs arrive, run `<python> -c "import pypdf"`. If it fails, tell the person:
    `pip install pypdf` (needed only for PDFs).
 5. No Python available: tell the person exact checks need Python 3 (link: python.org/downloads)
    and that until then the verifier also re-checks totals and quotes, which is less reliable.
    Set `"python": null` in `state.json` and adjust the job skill to say so.
 
-**`build` projects:** the code checks are the project's own commands from the definition of done
-(tests, lint, type check, build). Run each once now. If one does not exist or does not work, tell
-the person; a definition of done that cannot be run is not a check.
+**`build` projects:** the project's own commands: tests, lint, type check, build. If the project exists, run
+each once now and tell the person about any that fail or are missing. In an empty project nothing can run
+yet: write the commands you will use and mark them "from stage 1". A check that cannot be run is not a check.
 
-## 3. The verifier agent
+## 3. The checklist
 
-Write `.claude/agents/verifier.md` from
-`${CLAUDE_PLUGIN_ROOT}/skills/harness-verify/templates/verifier-repeating.md` or
-`verifier-build.md`. Personalise it:
+Write `harness/checks/checklist.md` from
+`${CLAUDE_PLUGIN_ROOT}/skills/harness-verify/templates/checklist-build.md` or
+`${CLAUDE_PLUGIN_ROOT}/skills/harness-verify/templates/checklist-repeating.md`. Fill it from their answers:
 
-- the exact criteria or standards from `rules.md`, with the most likely over-judgement for each
-  (e.g. "an unmeasured claim like 'consistently exceeded targets' is not a 5");
-- the excluded attributes and never-do list from the context;
-- what the output must contain, from `spec.md`;
-- the tools: **read-only** (`Read, Grep, Glob`, plus `Bash` only for build projects so it can run
-  tests; never Edit or Write).
+- what the customer expects most, as yes/no questions;
+- everything on the "must never happen" list;
+- everything that "went wrong so far" in an existing project;
+- the most likely over-judgement or shortcut for each rule;
+- what waits for someone else's confirmation.
 
-Keep these rules in every verifier, unchanged:
-- It starts fresh and is given file paths, never the worker's reasoning.
-- **It is allowed to confirm.** A checker that must always find a problem will invent one.
-- Corrections must carry their own evidence, exactly like the original work.
-- When the rules do not cover the case, it escalates instead of guessing.
+Every line must be something a stranger could check. "Good quality" is not; "the total equals the sum of the
+lines" is.
 
-## 4. Prove it works
+For `repeating` projects with the kit, also prove that a planted mistake is caught:
+`<python> harness/checks/harness_kit.py selftest <one real item or its text file>`. It invents a quote in
+memory, so there is nothing to clean up.
 
-Plant one known mistake and show it is caught:
+## 4. The verifier's first job
 
-- `repeating`: create `harness/work/selftest.json`, a copy of a valid result with one invented quote,
-  run `<python> harness/checks/harness_kit.py check harness/work/selftest.json --source <its text file>`,
-  confirm it reports `quote_not_found`, then delete the self-test file.
-- `build`: confirm the test command fails when it should (for example, run it on the current code
-  and report the result; do not break the person's code to prove it).
+Start the agent `harness-engineering:verifier` and wait for its answer. Give it exactly this:
 
-## 5. Show the summary and finish
+> Setup check. Compare the harness in this project with what the person said in
+> `harness/context/answers.md`. Report anything lost, changed, invented or contradictory.
 
-Two short lines for the person, for example:
+- `confirm`: go on.
+- `correct`: fix the findings in the harness files, then ask it **once** more: "Check again whether your
+  `must` findings are fixed." Fix what is left and go on. Two rounds are the limit; findings marked
+  `should` never need another round.
+- `escalate`, or a finding only the person can answer: ask them that one question, fix, and go on.
+
+The plugin notes that the verifier ran in `harness/checks/verifier-active.txt`. Never write that file
+yourself. If it does not appear after a verdict, say so honestly and check the plugin's hooks with `/hooks`.
+If the agent does not exist in this session, the plugin is not fully loaded: ask the person to run
+`/reload-plugins`, then continue here.
+
+## 5. Tell them what it found
+
+Only now, in two or three lines, with the real result:
 
 ```
-Code checks: every quote exists in the source, scores are 1/3/5, totals and recommendations are computed from scoring.json.
-Verifier: checks each quote really earns its score, looks for missed red flags and any use of name, age or college; it may confirm.
+✅ 4 of 6 · Verification: the verifier is active.
+It compared the setup with your answers and found <2 gaps, which I fixed: …  /  no gaps>.
+From now on it checks <the thing they care about most> before I say something is done.
 ```
 
 Set `layers.verification = "done"`.

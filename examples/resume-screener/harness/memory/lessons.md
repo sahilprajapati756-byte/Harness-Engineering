@@ -3,7 +3,7 @@
 Approved rules learned from disagreements. Every run reads this file and applies every lesson
 whose status is `active`.
 
-Only `/calibrate` adds lessons, and only after the owner says yes. Lessons are never deleted: a
+A lesson is added only after the owner says yes, when Claude suggests one or through `/calibrate`. Lessons are never deleted: a
 lesson that turns out wrong becomes `status: withdrawn` with a reason, so it stays clear which rules
 applied when.
 

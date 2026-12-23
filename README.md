@@ -1,140 +1,212 @@
-<p align="center"><img src=".claude-plugin/icon.png" width="96" alt=""></p>
+<h1 align="center">Harness Engineering</h1>
 
-# Harness Engineering
+<p align="center"><b>You already have the engine. This builds the race car around it.</b></p>
 
-**You already have a Formula 1 engine. This builds the car around it.**
+<p align="center">
+  <a href="https://sahilprajapati756-byte.github.io/Harness-Engineering/"><img src="assets/harness-wheel.svg" width="830" alt="Six layers turning around an AI model: context, tools, output, verification, memory and automation"></a>
+</p>
 
-Today's models are powerful, but most people use them like a plain chat: a different answer every
-time, no proof behind claims, nothing remembered tomorrow. A stronger model doesn't fix that. A
-**harness** does: the system around the model that gives it the right information, the right tools
-with limits, a fixed way of working, an independent checker, memory and, where it helps, a schedule.
+<p align="center"><sub>Watch it turn, or <a href="https://sahilprajapati756-byte.github.io/Harness-Engineering/">open the touch version</a> and tap any part to see what it does.</sub></p>
 
-This is a [Claude Code](https://claude.com/claude-code) plugin. Install it, run **`/harness`** in any
-project, answer a few questions, and Claude builds the six layers around your work.
+## A new model every month. The same old problem.
 
-## Install
+Almost every month a new AI model arrives, and it's better than the last one. We switch, we're
+excited, and a week later we're back to typing:
 
-In Claude Code:
+> *"No, that's not what I meant."*<br>
+> *"I already told you this."*<br>
+> *"You said it was working. It isn't."*
+
+So maybe the question isn't *"which model is best?"* Maybe it's this:
+
+- Are we using these models **properly**?
+- Are we using even close to **100%** of what they can do?
+- Are we getting the **result we wanted**, or spending most of our time correcting it and writing one more prompt?
+
+If you've felt this too, this project is for you.
+
+## Imagine someone gives you a V12 engine
+
+It's one of the most powerful engines you can own. Now, where do you put it?
+
+**Put it in a tractor.** It's loud and it burns a lot of fuel, but it will never win a race.
+**Put it in a race car.** Same engine, completely different result.
+
+Next month a stronger engine comes out, so you buy it and put it in the same tractor.
+You still have a tractor.
+
+**That's how most of us use AI today.** The model is the V12. An empty chat box is the tractor. We keep
+upgrading the engine, and nobody builds the car.
+
+## So we built the car
+
+The car around the engine is called a **harness**: everything around the AI model that turns its power
+into the result you wanted.
+
+A race team doesn't win with an engine alone. It has a briefing, steering and brakes, a finish line, a
+pit wall and data from past laps. Your AI needs the same things, so the harness adds them in six layers.
+**Tap any layer to open it:**
+
+<details>
+<summary><b>1. Context</b>: what the AI knows</summary>
+
+**In a race car:** the race briefing. The fastest driver still loses without knowing the track.
+
+**What it does:** asks you simple questions with suggested answers, then shows you one page: *"Here's what I
+understood. Correct?"* It's written down, so you don't have to explain your project again in every new chat.
+</details>
+
+<details>
+<summary><b>2. Tools</b>: what the AI can use</summary>
+
+**In a race car:** steering, brakes and track limits. Power is only useful when you can control it.
+
+**What it does:** tells you which tools you already have, which one is missing and why you need it. You
+approve each one. If you need nothing new, it tells you that too. Then it sets limits on what Claude may change.
+</details>
+
+<details>
+<summary><b>3. Output</b>: what a great result looks like</summary>
+
+**In a race car:** the finish line. You can't win if nobody agreed where the race ends.
+
+**What it does:** shows you samples before the real work starts, and lets you choose: a quick demo, a pilot
+or the full app.
+</details>
+
+<details>
+<summary><b>4. Verification</b>: how the work gets checked</summary>
+
+**In a race car:** the pit wall. Engineers see the problem the driver can't.
+
+**What it does:** a separate checker, which didn't do the work, compares it with what you asked for and looks
+for proof. "It works" is not proof. A passed test is.
+</details>
+
+<details>
+<summary><b>5. Memory</b>: what the AI remembers</summary>
+
+**In a race car:** data from past laps. The team never starts the next race from zero.
+
+**What it does:** keeps your decisions and finished work. When you correct a mistake, it suggests a lesson and
+saves it **only if you say yes**.
+</details>
+
+<details>
+<summary><b>6. Automation</b>: when the AI runs by itself</summary>
+
+**In a race car:** the start lights. The car goes on the signal, but only when it's ready to race.
+
+**What it does:** if your work repeats every day or week, it suggests a schedule. If you're building an app or
+a website, it skips this layer.
+</details>
+
+## What changes for you
+
+| | AI in an empty chat | AI with a harness |
+|---|---|---|
+| **New chat** | You explain the project again | It reads your project first |
+| **Unclear request** | It guesses | It asks, and suggests answers |
+| **The result** | You find out at the end | You pick a sample at the start |
+| **"It's done"** | You have to trust it | A separate checker looks for proof |
+| **A mistake** | It can come back next week | It becomes a lesson, if you approve |
+
+Same model. Same V12. Now it's in a race car.
+
+## Start your engine
+
+You need [Claude Code](https://claude.com/claude-code). **You don't need to know how to write prompts, build
+agents or connect tools.** That's the job of the harness.
+
+**1. Install it.** In Claude Code, type:
 
 ```
 /plugin install harness-engineering --marketplace sahilprajapati756-byte/Harness-Engineering
 ```
 
-<sub>Older Claude Code versions: `/plugin marketplace add sahilprajapati756-byte/Harness-Engineering`, then `/plugin install harness-engineering@harness-engineering`.</sub>
+**2. Open your project.** An empty folder is fine. So is an app that isn't going well.
 
-Then open any project folder and run:
+**3. Start the harness:**
 
 ```
 /harness
 ```
 
-Commands from a plugin may also be listed with the plugin's name in front (for example
-`/harness-engineering:harness`); typing `/harness` finds it.
+**4. Answer a few questions.** You only decide four things: is this what I meant, are these tools OK, which
+result do I want, and shall we start?
 
-## What happens
+**5. See this message, then start building:**
 
-`/harness` takes 15–40 minutes, most of it the first layer. You can stop at any time; running it again
-continues where you left off.
+> ✅ **Your harness is complete.** Shall we start building your pilot?
 
-| # | Layer | Like an F1 team's… | What Claude does | You |
-|---|---|---|---|---|
-| 1 | **Context** | race briefing | Interviews you, then writes `CLAUDE.md`, the brief, the rules for judging good work, and a good example with a *do-not-copy* list | answer questions |
-| 2 | **Tools** | steering, brakes, radio, track limits | Works out which tools the job needs, explains each one and how to connect it, then sets limits that Claude Code **enforces** | connect, confirm limits |
-| 3 | **Output** | rehearsed pit stop | Builds 2–3 sample outputs from your real data (text report, interactive HTML dashboard, spreadsheet, task summary), you pick one, it becomes a fixed template and a one-command workflow | pick a sample |
-| 4 | **Verification** | pit wall | Hands exact checks to code and creates an independent, read-only verifier agent personalised to your rules; proves it catches a planted mistake | nothing |
-| 5 | **Memory** | data from every past race | A record of work already done (nothing is redone) and lessons from your corrections, which never change without your approval | nothing |
-| 6 | **Automation** | start lights | Only for repeating work, and only after it works by hand: helps you schedule it | choose a time |
+After that, just talk normally. "Add a login page" is enough. There are no commands to remember.
 
-## What you end up with
+<sub>On an older Claude Code version, run `/plugin marketplace add sahilprajapati756-byte/Harness-Engineering`, then `/plugin install harness-engineering@harness-engineering`.</sub>
+
+## See a finished one
+
+Both examples were written by hand to show what a finished harness looks like. The people, projects and
+results in them are fictional.
+
+- [**Coding project**](examples/coding-project/): a web API, where every change gets a summary, proof and a review.
+- [**Résumé screener**](examples/resume-screener/): daily applications, where every score needs a quote from the résumé.
+
+## What it can't do
+
+We'd rather tell you now:
+
+- **It doesn't make the model smarter.** It gives the model what it needs to do its best work.
+- **It doesn't promise perfect results.** It makes mistakes easier to catch, and you still make the decisions that matter.
+- **It isn't free of effort.** The setup needs your honest answers and uses some extra tokens at the start.
+  Unclear answers give an unclear car.
+
+<details>
+<summary><b>For the curious: files, commands and contributing</b></summary>
+
+### What it adds to your project
 
 ```
 your-project/
-├── CLAUDE.md                      rules Claude reads every session
-├── .claude/
-│   ├── settings.json              enforced limits: what Claude may read, change, send or delete
-│   ├── skills/<your-command>/     your one-command workflow, e.g. /screen-resumes or /do-task
-│   └── agents/verifier.md         your personalised, read-only checker
-└── harness/
-    ├── context/                   brief, rules, good example
-    ├── tools.md                   each tool, why it's there, its limits
-    ├── output/                    the fixed format and template
-    ├── checks/                    exact checks (repeating work)
-    ├── memory/                    work log, run log, decisions, approved lessons
-    └── reports/                   every result, in the same format
+├── CLAUDE.md             what Claude reads at the start of every session
+├── .claude/              limits and your project's own workflow
+└── harness/              context, tools, output, the checker's list, memory and reports
 ```
 
-## Two worked examples
+### What the plugin runs
 
-Both were written by hand to show what a finished harness looks like. Their people, projects and results
-are fictional.
+- **A checker:** one read-only agent, the verifier. Your project adds its own checklist.
+- **Four small hooks** ([`hooks/`](hooks/)), which are short local scripts. They keep your project files locked
+  until the setup is finished, and remind Claude to have its changes reviewed. They send nothing anywhere, and
+  do nothing in projects without a harness. They see Claude's file edits, not files written by terminal commands.
+- Say "skip the setup" to turn it off for a project. Claude Code asks you to confirm.
 
-| | [Résumé screener](examples/resume-screener/) | [Coding project](examples/coding-project/) |
-|---|---|---|
-| Kind | `repeating`: 15–20 applications a day | `build`: a web API maintained by a team |
-| Your command | `/screen-resumes` | `/do-task <what to do>` |
-| Output | [interactive dashboard](examples/resume-screener/harness/reports/2026-12-20.html) ranking applicants, every score backed by a quote | [task summary](examples/coding-project/harness/reports/2026-12-21-due-date-filter.md): what changed, the proof, the reviewer's verdict |
-| Verification | code checks every quote exists and computes totals; the verifier checks each quote really earns its score | the verifier re-runs tests, lint and types, and compares the change with the request |
-| Memory | already-screened files are skipped; `/calibrate` turns disagreements into approved rules | decisions log; `/calibrate` for repeated mistakes |
-| Automation | weekday mornings, after manual runs are trusted | none |
+### Extra commands
 
-The résumé example's scores and reviewer verdicts are illustrative; its totals, recommendations and quote
-checks come from running the real check kit on them. It shows why the verifier matters: correcting one
-score given for an unmeasured claim moves an applicant from *Shortlist* (4.10) to *Maybe* (3.60).
-
-## All commands
+You never need these, but they're here:
 
 | Command | What it does |
 |---|---|
-| `/harness` | Build all six layers, in order; resumes where you left off |
-| `/harness-context`, `/harness-tools`, `/harness-output`, `/harness-verify`, `/harness-memory`, `/harness-automate` | Build or redo one layer (e.g. `/harness-tools` after connecting a new tool) |
-| `/harness-status` | Check every layer actually works, and what to do next |
-| `/calibrate <date or task> <what was wrong>` | Turn a disagreement into a proposed general rule; saved only if you approve; then shows every past result it would change |
+| `/harness-status` | Checks that every layer works and says what to do next |
+| `/calibrate` | Turns a mistake into a proposed lesson |
+| `/harness-context`, `/harness-tools`, `/harness-output`, `/harness-verify`, `/harness-memory`, `/harness-automate` | Redo one layer |
 
-## Design principles
+### Requirements
 
-1. **Code does arithmetic; the model does judgement.** Totals, thresholds, "does this quote exist", "was
-   this file already processed" are checked by code, never by the model.
-2. **No evidence, no claim.** Every judgement points to the exact words, line, test or output that proves it.
-3. **The checker may say "this is fine".** A reviewer that must always find a flaw will invent one.
-4. **Limits are enforced, not requested.** A sentence in `CLAUDE.md` is a request; `.claude/settings.json` is enforced.
-5. **Recording work is automatic; changing policy is not.** Lessons need your yes, and are replayed on past results first.
-6. **Automate only what already works by hand.**
+Claude Code. For repeating work with exact checks, also Python 3.8 or newer.
 
-## What it does not do
-
-- It does not make the model smarter. It makes its output consistent, checkable and repeatable.
-- It does not replace your judgement: you make the decisions that matter.
-- It is only as good as your answers in Layer 1. Vague rules give vague results; `/calibrate` sharpens them over time.
-
-## Requirements
-
-- Claude Code (CLI, desktop app or IDE extension).
-- For repeating work with exact checks: Python 3.8+ (`pip install pypdf` if your items are PDFs).
-  Build projects need nothing extra.
-
-## Repository layout
-
-```
-.claude-plugin/       plugin and marketplace manifests, icon
-skills/               /harness, the six layer skills, /harness-status, /calibrate (+ their templates)
-kit/harness_kit.py    the exact-check kit copied into projects (single file, standard library only)
-examples/             two worked examples
-docs/                 the six layers in depth
-tests/                kit and plugin structure tests
-```
-
-## Contributing
+### Contributing
 
 ```
 python -m unittest discover -s tests -v
 claude plugin validate .
 ```
 
-Try a change locally with `claude --plugin-dir .` in a test project. If you change `kit/harness_kit.py`,
-copy it over `examples/resume-screener/harness/checks/harness_kit.py` (a test checks they match).
+Read [the six layers in depth](docs/the-six-layers.md) first. If you change `kit/harness_kit.py`, copy it
+over `examples/resume-screener/harness/checks/harness_kit.py`.
+</details>
 
 ## Credits
 
-The six-layer framing follows the talk
+The idea of a harness in layers, and the racing comparison, follow the talk
 [Stop Upgrading Your AI Model (Build A Harness Instead)](https://www.youtube.com/watch?v=QRFyNJnrHxM).
-This project is an independent implementation and is not affiliated with its authors. MIT licensed.
+This is an independent project and isn't affiliated with its authors. MIT licensed.

@@ -1,7 +1,32 @@
 # Tool catalog (Layer 2)
 
-Options grouped by **need**. Always prefer the first option that works. Connection details change:
-check the vendor's official documentation for the current command before giving it to the person.
+Options grouped by **need**. Prefer the first option that works, and suggest only what this project
+needs. Prices, names and connection steps change: check the vendor's official page before you tell the
+person who makes a tool, what it costs or how to connect it.
+
+## Claude features people often don't know
+
+Check that the feature exists in this session before you offer it; if not, use the fallback.
+
+| Need | Feature | If it is not available |
+|---|---|---|
+| Show or share a page, report or prototype as a link | Artifacts | An HTML file they open in a browser |
+| Look at the running app together | The built-in browser in the desktop app | They open the local address themselves |
+| Work with their Drive, mail or calendar | Connectors in Claude's settings | A local folder with exported files |
+| Do one kind of work expertly (slides, spreadsheets, documents, design) | A skill or plugin for it (`/plugin`) | Plain files |
+| Repeat work on a schedule | Scheduled tasks (Layer 6) | Run it by hand |
+
+## Look and feel, images, video, 3D and sound
+
+Only for projects where this is part of the result: games, films, product pages, branding.
+
+| Option | When it fits | Typical limits |
+|---|---|---|
+| Plain HTML, CSS and SVG made by Claude | Icons, charts, simple illustrations and animations. Often enough | none needed |
+| Figma via its official connector | A designer works there, or a design already exists | read; ask before changing files |
+| An image or video generation service with a connector (for example Higgsfield) | Realistic images, clips or animated scenes | usually paid per generation: show the cost and ask every time |
+| Blender with an MCP server | 3D models, scenes, motion for games or films | check who makes the server; work on copies |
+| A voice or music service with a connector (for example ElevenLabs) | Voice-over, sound effects | as above; never copy a real person's voice without their consent |
 
 ## Files arrive somewhere
 
@@ -37,6 +62,7 @@ check the vendor's official documentation for the current command before giving 
 | GitHub CLI (`gh`) or GitHub MCP server | Issues, pull requests, CI results | allow read; ask before commenting, creating or merging |
 | Browser automation (e.g. Playwright MCP) | Web apps that must be checked in a real browser | local/staging URLs only |
 | Docker | The app runs in containers | allow `docker compose up/logs`; deny `docker system prune` |
+| Hosting (Netlify, Vercel, Cloudflare and similar) via CLI or connector | Putting a site or app online | ask before every publish; the person owns the account |
 | Error tracking / logs (Sentry, cloud logs) via official MCP | Debugging production issues | read only |
 
 ## Research and the web

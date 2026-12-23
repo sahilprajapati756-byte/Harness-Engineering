@@ -1,8 +1,11 @@
 {
-  "version": 1,
+  "version": 2,
+  "setup": "complete",
+  "goal": "Small features and fixes on our tasks API that I can trust and review in five minutes",
   "project": "tasks-api",
   "kind": "build",
   "decider": "Priya (tech lead)",
+  "target": "full",
   "job_command": "do-task",
   "scoring": false,
   "python": null,
@@ -14,6 +17,7 @@
     "memory": "done",
     "automation": "skipped"
   },
+  "waiting_for": [],
   "notes": "automation: build project, work starts from a person's request",
   "updated": "2026-12-21"
 }

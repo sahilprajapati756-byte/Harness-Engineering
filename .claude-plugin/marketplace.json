@@ -5,13 +5,13 @@
     "name": "Harness Engineering contributors"
   },
   "metadata": {
-    "description": "Six-layer harness builder for Claude Code: context, tools, output, verification, memory, automation."
+    "description": "Build the race car around your AI engine: a guided harness setup for Claude Code."
   },
   "plugins": [
     {
       "name": "harness-engineering",
       "source": "./",
-      "description": "Run /harness in any project. Claude interviews you, then builds the context, tool limits, a fixed output, an independent verifier, memory and (if useful) automation around your work.",
+      "description": "Run /harness in any project, new or existing. Claude learns your project, agrees the tools and the result with you, sets up a separate checker and memory, and then you start building.",
       "category": "productivity",
       "keywords": ["harness-engineering", "context-engineering", "verification", "skills", "agents"]
     }

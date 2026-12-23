@@ -12,7 +12,7 @@
     ],
     "ask": [
       "Edit(./harness/context/**)",
-      "Edit(./harness/checks/scoring.json)",
+      "Edit(./harness/checks/**)",
       "Edit(./harness/memory/lessons.md)",
       "Edit(./CLAUDE.md)"
     ],

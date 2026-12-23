@@ -9,12 +9,12 @@ in a browser (or read the [Markdown version](harness/reports/2026-12-20.md)).
 
 | Layer | Files |
 |---|---|
-| 1 Context | `CLAUDE.md` (harness section), `harness/context/brief.md`, `rules.md`, `good-example.md`, `harness/checks/scoring.json` |
+| 1 Context | `CLAUDE.md` (harness section), `harness/context/answers.md`, `brief.md`, `rules.md`, `good-example.md`, `harness/checks/scoring.json` |
 | 2 Tools | `harness/tools.md`, `.claude/settings.json` (inbox read-only, no web, no deletes) |
 | 3 Output | `harness/output/spec.md`, `harness/output/template.html`, `.claude/skills/screen-resumes/SKILL.md` |
-| 4 Verification | `harness/checks/harness_kit.py`, `.claude/agents/verifier.md` |
+| 4 Verification | `harness/checks/harness_kit.py`, `harness/checks/checklist.md` (used by the plugin's verifier) |
 | 5 Memory | `harness/memory/lessons.md`, `work-log.json`, `runs.jsonl` |
-| 6 Automation | pending on purpose: manual runs come first |
+| 6 Automation | skipped for now, on purpose: trusted manual runs come first |
 
 ## What the sample results show
 
@@ -35,6 +35,7 @@ Running `/screen-resumes` again reports **Nothing new**: the work log remembers 
 1. Copy this folder somewhere, rename `.gitignore.example` to `.gitignore`.
 2. Delete `harness/runs/`, `harness/reports/`, `harness/work/` and the two files `harness/memory/work-log.json`
    and `runs.jsonl` to start fresh.
-3. Open the folder in Claude Code (accept the trust prompt) and run `/screen-resumes`.
+3. Open the folder in Claude Code with this plugin installed, accept the trust prompt, and say "screen the
+   new applications" (or run `/screen-resumes`).
 
 You need Python 3.8+ for the check kit.

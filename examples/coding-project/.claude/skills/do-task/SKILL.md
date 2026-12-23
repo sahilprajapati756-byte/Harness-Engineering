@@ -1,17 +1,17 @@
 ---
 name: do-task
-description: Do one task in this project the standard way - plan, change, prove it works, get an independent review, and report in the fixed format. Use for any feature, fix or change request in tasks-api.
+description: Do one task in this project the standard way - plan, change, prove it works, get an independent review, and report in the fixed format. Use for EVERY feature, fix or change request in tasks-api, even when the person does not type a command.
 argument-hint: "<what to do>"
 ---
 
 # Do a task in tasks-api
 
-Task: `$ARGUMENTS`
+The request: `$ARGUMENTS`, or what the person just said.
 
 ## 1. Load the rules
 
 Read `CLAUDE.md`, `harness/context/rules.md` (definition of done, conventions, never-touch list),
-`harness/memory/decisions.md` and `harness/memory/lessons.md` (apply every `active` lesson).
+`harness/checks/checklist.md`, `harness/memory/decisions.md` and `harness/memory/lessons.md` (apply every `active` lesson).
 
 ## 2. Understand and plan
 
@@ -37,8 +37,10 @@ passed without running it.
 
 ## 5. Independent review
 
-Use the **verifier** agent with: the task text, the list of changed files (or `git diff`), and the
-paths `harness/context/rules.md` and `harness/memory/lessons.md`. Do not pass your reasoning.
+Start the **verifier** agent (`harness-engineering:verifier`) and wait for it. Give it only: the request in
+the person's words, the list of changed files, and the path `harness/checks/checklist.md`. Do not pass your
+reasoning. If that agent is not available, give the same to another read-only agent and tell it to follow
+the checklist.
 
 - `confirm`: continue.
 - `correct`: make the requested fixes, re-run step 4, and note them in the summary.
@@ -53,3 +55,6 @@ Write the task summary exactly as `harness/output/spec.md` describes
 
 If you made a decision a future session should know (chose a library, a pattern, a trade-off),
 append it to `harness/memory/decisions.md`: date, decision, reason, files. Do not record routine work.
+
+If the person corrected a mistake that could happen again, suggest one general lesson and ask "Shall I
+remember this?" Save it to `harness/memory/lessons.md` only after a yes.

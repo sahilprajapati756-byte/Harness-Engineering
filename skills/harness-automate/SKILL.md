@@ -3,23 +3,29 @@ name: harness-automate
 description: Layer 6 of a harness, only for repeating work. Checks the workflow already works by hand, then helps schedule it (Claude Desktop scheduled task, Windows Task Scheduler or cron) with the trust, sign-in and logging an unattended run needs. Skips itself for build projects. Use when building the automation layer or when asked to run the workflow on a schedule.
 ---
 
-# Layer 6 · Automation — the start lights
+# Layer 6 · Automation: the start lights
 
 When the lights go out, the team runs a sequence it has already rehearsed. Automation only starts a
 procedure that works; it never fixes one that does not. Many projects do not need it at all.
+**You suggest; the person decides and switches it on.** Never create a schedule yourself.
 
 Read `${CLAUDE_PLUGIN_ROOT}/skills/harness/reference/project-layout.md` and `harness/state.json`.
 
 ## 1. Decide whether to automate
 
 - `kind` is `build`: set `layers.automation = "skipped"` with the note "build project: work starts
-  from a person's request" and stop. Say so in one line.
+  from a person's request" and stop. Say it in one line: "✅ 6 of 6 · Automation: skipped. You're building
+  something, so work starts when you ask."
+- `repeating`, during the first setup: nothing has run yet, so do not schedule. Say in one line that this
+  work could run by itself later and what you would suggest (for example weekday mornings), set
+  `layers.automation = "skipped"` with the note "suggest after the first trusted manual runs", and finish the
+  setup. The rest of this file is for later, when they run `/harness-automate` or say they trust the results.
 - `repeating` but items arrive rarely or irregularly: recommend running `/<job_command>` by hand,
   and ask if they still want a schedule.
 - Never automate before the workflow has run by hand successfully. Check
   `harness/memory/runs.jsonl`: there must be at least one `reported` run, and the person must have
   read that report. If not, say: "Run `/<job_command>` by hand on real items first. When you trust
-  the result, run `/harness-automate` again." Leave the layer `pending` and stop.
+  the result, run `/harness-automate` again." Leave the layer as it is and stop.
 
 ## 2. Choose how
 
@@ -56,5 +62,4 @@ Explain: every run ends with one line in `harness/memory/runs.jsonl` — `report
 `partial` or `failed` — and the scripts log `failed` themselves if Claude cannot start. A quiet inbox
 and a broken connection never look the same. Suggest checking `runlog show` weekly.
 
-Set `layers.automation = "done"` once the person confirms the schedule exists (or `pending` if they
-will set it up later).
+Set `layers.automation = "done"` once the person confirms the schedule exists.

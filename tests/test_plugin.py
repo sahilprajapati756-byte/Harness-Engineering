@@ -4,6 +4,7 @@ import json
 import re
 import unittest
 from pathlib import Path
+from xml.etree import ElementTree
 
 ROOT = Path(__file__).resolve().parents[1]
 SKILLS = sorted((ROOT / "skills").glob("*/SKILL.md"))
@@ -49,7 +50,7 @@ class SkillTests(unittest.TestCase):
 
     def test_every_plugin_path_reference_exists(self):
         pattern = re.compile(r"\$\{CLAUDE_PLUGIN_ROOT\}/([A-Za-z0-9_./-]+)")
-        for path in list((ROOT / "skills").rglob("*.md")):
+        for path in [*(ROOT / "skills").rglob("*.md"), ROOT / "hooks" / "hooks.json"]:
             for ref in pattern.findall(path.read_text(encoding="utf-8")):
                 ref = ref.rstrip(".`,)")
                 self.assertTrue((ROOT / ref).exists(), f"{path.relative_to(ROOT)} refers to missing {ref}")
@@ -61,10 +62,26 @@ class SkillTests(unittest.TestCase):
                 candidates = list((ROOT / "skills").rglob(name)) + list((ROOT / "kit").glob(name))
                 if name in ("SKILL.md", "state.json", "settings.json", "brief.md", "rules.md", "good-example.md",
                             "tools.md", "spec.md", "template.md", "template.html", "lessons.md", "decisions.md",
-                            "work-log.json", "runs.jsonl", "scoring.json", "verifier.md", "data.json", "CLAUDE.md",
+                            "work-log.json", "runs.jsonl", "scoring.json", "answers.md", "checklist.md", "data.json", "CLAUDE.md",
                             "package.json", ".mcp.json"):
                     continue  # project files the skills create, not plugin files
                 self.assertTrue(candidates, f"{path.relative_to(ROOT)} mentions {name}, which is not in the plugin")
+
+
+class ReadmeTests(unittest.TestCase):
+    def test_every_local_link_works(self):
+        for doc in [ROOT / "README.md", *(ROOT / "examples").glob("*/README.md")]:
+            for a, b in re.findall(r'\]\(([^)]+)\)|(?:src|href)="([^"]+)"', doc.read_text(encoding="utf-8")):
+                link = (a or b).split("#")[0]
+                if link and not link.startswith("http"):
+                    self.assertTrue((doc.parent / link).exists(), f"{doc.relative_to(ROOT)} links to missing {link}")
+
+    def test_the_wheel_works_as_a_plain_image(self):
+        """GitHub shows it with <img>: scripts and outside files would not load."""
+        svg = (ROOT / "assets" / "harness-wheel.svg").read_text(encoding="utf-8")
+        ElementTree.fromstring(svg)
+        self.assertNotIn("<script", svg)
+        self.assertEqual(re.findall(r'(?:href|src)="[^#"]', svg), [])
 
 
 class ExampleTests(unittest.TestCase):
@@ -82,11 +99,36 @@ class ExampleTests(unittest.TestCase):
         for settings in (ROOT / "examples").glob("*/.claude/settings.json"):
             self.assertIn("deny", json.loads(settings.read_text(encoding="utf-8"))["permissions"])
 
-    def test_example_verifiers_are_read_only(self):
-        for agent in (ROOT / "examples").glob("*/.claude/agents/verifier.md"):
-            tools = frontmatter(agent).get("tools", "")
-            self.assertNotIn("Edit", tools, agent)
-            self.assertNotIn("Write", tools, agent)
+    def test_example_is_a_finished_harness(self):
+        """The same files the setup lock asks for."""
+        needed = re.findall(r"(?:harness/[\w/-]+|CLAUDE)\.(?:md|txt)", (ROOT / "hooks" / "harness.sh").read_text(encoding="utf-8")
+                            .split("missing() {")[1].split("\n}")[0])
+        self.assertEqual(len(needed), 8)
+        for example in (ROOT / "examples").iterdir():
+            self.assertEqual(json.loads((example / "harness/state.json").read_text(encoding="utf-8"))["setup"], "complete")
+            for rel in needed:
+                self.assertTrue((example / rel).exists(), f"{example.name} has no {rel}")
+
+
+class VerifierTests(unittest.TestCase):
+    AGENT = ROOT / "agents" / "verifier.md"
+
+    def test_it_cannot_edit(self):
+        tools = [t.strip() for t in frontmatter(self.AGENT)["tools"].split(",")]
+        self.assertIn("Read", tools)
+        for t in ("Edit", "Write", "NotebookEdit", "Agent", "*"):
+            self.assertNotIn(t, tools)
+
+    def test_it_may_confirm_and_must_answer_with_a_verdict(self):
+        text = self.AGENT.read_text(encoding="utf-8")
+        self.assertIn("You may confirm", text)
+        self.assertIn('"verdict": "confirm | correct | escalate"', text)
+
+    def test_every_workflow_calls_it_by_its_full_name(self):
+        flows = list((ROOT / "skills").rglob("job-skill-*.md")) + list((ROOT / "examples").glob("*/.claude/skills/*/SKILL.md"))
+        self.assertEqual(len(flows), 4)
+        for path in flows + [ROOT / "skills" / "harness-verify" / "SKILL.md"]:
+            self.assertIn("harness-engineering:verifier", path.read_text(encoding="utf-8"), path)
 
 
 if __name__ == "__main__":

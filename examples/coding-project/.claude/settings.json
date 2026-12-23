@@ -31,6 +31,7 @@
       "Bash(gh issue comment:*)",
       "PowerShell(gh issue comment:*)",
       "Edit(./harness/context/**)",
+      "Edit(./harness/checks/**)",
       "Edit(./harness/memory/lessons.md)",
       "Edit(./migrations/**)",
       "Edit(./.github/**)"

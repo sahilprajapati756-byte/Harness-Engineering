@@ -29,7 +29,7 @@ from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
 from xml.etree import ElementTree
 
-__version__ = "0.2.0"
+__version__ = "0.3.0"
 
 DEFAULT_EXTENSIONS = [".pdf", ".docx", ".txt", ".md", ".eml"]
 DATA_PLACEHOLDER = "/*HARNESS_DATA*/"
@@ -903,6 +903,46 @@ def cmd_check(a) -> int:
     return 0 if res["status"] == "pass" else 1
 
 
+def cmd_install(a) -> int:
+    """Copy this file into the project, exactly. Run from the plugin's own copy during setup."""
+    target = Path.cwd() / "harness" / "checks" / "harness_kit.py"
+    if not (Path.cwd() / "harness").is_dir():
+        raise KitError("no harness/ folder here. Run this from the project root during /harness.")
+    text = Path(__file__).read_text(encoding="utf-8")
+    if target.exists() and target.read_text(encoding="utf-8") == text:
+        print(f"{target.name} is already up to date")
+        return 0
+    target.parent.mkdir(parents=True, exist_ok=True)
+    write_text_lf(target, text)
+    print(f"Copied harness_kit {__version__} to harness/checks/harness_kit.py")
+    return 0
+
+
+def cmd_selftest(a) -> int:
+    """Plant an invented quote in a made-up result and prove the check catches it. Writes nothing."""
+    p = Project.find()
+    source = Path(a.source).read_text(encoding="utf-8") if Path(a.source).suffix in (".txt", ".md", ".eml") \
+        else extract_text(Path(a.source))
+    real = next((ln.strip() for ln in source.splitlines() if find_quote(ln, normalise(source))[0]), None)
+    if real is None:
+        raise KitError(f"{a.source} has no line long enough to quote; use another item")
+    fake = "an invented sentence that no real source contains, up 4071 percent"
+
+    def missing(quote: str) -> bool:
+        entry = {"evidence": [quote], "reason": "self-test"}
+        if p.has_scoring():
+            entry["score"] = p.scoring.allowed[-1]
+            card = {"item_id": "selftest", "scores": {c: dict(entry) for c in p.scoring.ids}}
+        else:
+            card = {"item_id": "selftest", "check": entry}
+        return any(i["code"] == "quote_not_found" for i in check_result(p, card, source)["issues"])
+
+    ok = missing(fake) and not missing(real)
+    print("PASS: a real quote is accepted and an invented one is caught" if ok
+          else "FAIL: the quote check does not work on this source")
+    return 0 if ok else 1
+
+
 def cmd_record(a) -> int:
     p = Project.find()
     log = WorkLog(p)
@@ -1018,6 +1058,9 @@ def build_parser() -> argparse.ArgumentParser:
         return sp
 
     add("doctor", "check the harness files are consistent", cmd_doctor)
+    add("install", "copy this kit into the project (used by /harness)", cmd_install, json_flag=False)
+    sp = add("selftest", "prove that an invented quote is caught, using one real item", cmd_selftest, json_flag=False)
+    sp.add_argument("source", help="any real item or its extracted text")
     add("rules", "show criteria, weights and decision rules", cmd_rules)
     sp = add("score", "total and decision for given scores, e.g. C1=5 C2=3", cmd_score)
     sp.add_argument("scores", nargs="+", metavar="ID=SCORE")

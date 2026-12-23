@@ -1,56 +1,70 @@
 ---
 name: {{job-command}}
-description: Do one task in this project the standard way - plan, change, prove it works, get an independent review, and report in the fixed format. Use for any feature, fix or change request in {{project}}.
-argument-hint: "<what to do>"
+description: The standard way to work in {{project}} - plan, build one small stage, prove it works, get an independent review, and show the result. Use for EVERY request that adds, changes, fixes or builds something here, even when the person does not type a command, for example "add a login page", "start building" or "it looks wrong".
+argument-hint: "[what to do]"
 ---
 
 # {{Job title}}
 
-Task: `$ARGUMENTS`
+The request: `$ARGUMENTS`, or what the person just said. If they said "start" or "yes, build it", it is the
+goal in `harness/state.json` and the next stage in `harness/output/spec.md`.
 
 ## 1. Load the rules
 
-Read `CLAUDE.md`, `harness/context/rules.md` (definition of done, conventions, never-touch list),
+Read `CLAUDE.md`, `harness/context/rules.md`, `harness/output/spec.md`, `harness/checks/checklist.md`,
 `harness/memory/decisions.md` and `harness/memory/lessons.md` (apply every `active` lesson).
 
-## 2. Understand and plan
+## 2. Plan small
 
-- Restate the task in one sentence. If it is ambiguous in a way that changes what you would
-  build, ask one short question before changing anything.
-- Find the relevant code. List the files you expect to change and how you will prove the result
-  (which test, command or demonstration).
-- If the plan touches anything on the never-touch list, stop and ask.
+- Say in one line what you will do. If it could mean two different things, ask one short question with
+  suggested answers first.
+- **One stage at a time.** If the request is bigger than one stage, do only the next stage from `spec.md`.
+  Something new that is not in the stages: add it to the list and say where it fits.
+- **Changed goal?** If the request contradicts `brief.md` or `spec.md`, say so, get a yes, and update only
+  the harness files it touches before you build.
+- If the plan touches the never list, stop and ask.
 
-## 3. Change
+## 3. Build
 
-Make the smallest change that does the task, following the conventions. No unrelated edits,
-no drive-by refactors. Add or update tests that would fail without the change.
+The smallest thing that does the stage well, in the look they chose. Nothing extra. Mark sample data as sample
+data. Anything still waiting for confirmation (`waiting_for` in `state.json`) stays visibly marked as a draft.
+Add or update a test for logic that must be right.
 
 ## 4. Prove it
 
-Run every check in the definition of done:
-{{list the exact commands, e.g.}}
-- `{{test command}}`
-- `{{lint / type check command}}`
-- `{{build command}}`
-Fix failures you caused. Record each command and its result for the summary. Never claim a check
-passed without running it.
+Run every check in `harness/checks/checklist.md` that applies to this stage:
+{{list the exact commands; write "from stage 1" where nothing exists yet}}
+
+Then **use it the way the person will**: open the page, click through the main action, run the command. Fix
+what you broke. Keep each check and its real result for the summary. Never claim a check you did not run.
 
 ## 5. Independent review
 
-Use the **verifier** agent with: the task text, the list of changed files (or `git diff`), and the
-paths `harness/context/rules.md` and `harness/memory/lessons.md`. Do not pass your reasoning.
+Start the **verifier** agent (`harness-engineering:verifier`) and wait for it. Give it only: the request in the
+person's words, the stage, the list of changed files (also in `harness/work/unreviewed.txt`), and the path
+`harness/checks/checklist.md`. Do not pass your reasoning. If that agent is not available, give the same to
+another read-only agent and tell it to follow the checklist.
 
-- `confirm`: continue.
-- `correct`: make the requested fixes, re-run step 4, and note them in the summary.
-- `escalate`: stop and tell {{decider}} what the verifier found.
+- `confirm`: go on.
+- `correct`: fix every `must`, run step 4 again, and have it checked once more. After two rounds, stop and
+  show the person what is still open.
+- `escalate`: stop and ask {{decider}}, in plain words.
 
-## 6. Report
+If you add commands or folders the checklist does not know yet, suggest the new checklist line to the person.
 
-Write the task summary exactly as `harness/output/spec.md` describes
-({{in the reply / in harness/reports/<date>-<slug>.md / as the pull request description}}).
+## 6. Show it
+
+Use `harness/output/template.md`. Keep it short and in their words: **asked → built → proof**, how to open or
+try it, what is not done yet, and the verifier's verdict. After the last stage of the {{demo / pilot / full app}},
+show the same for the whole goal.
+
+End with one question: what to do next ("Shall I go on with stage 2: …?"). **Wait for the yes** before the next
+stage, unless they told you to continue without asking.
 
 ## 7. Remember
 
-If you made a decision a future session should know (chose a library, a pattern, a trade-off),
-append it to `harness/memory/decisions.md`: date, decision, reason, files. Do not record routine work.
+- Update `updated` and, in `spec.md`, which stage is finished.
+- A choice a future session must know (a library, a pattern, a trade-off): add it to
+  `harness/memory/decisions.md`. Not routine work.
+- If the person corrected a mistake that could happen again, suggest one general lesson and ask "Shall I
+  remember this?" Save it to `harness/memory/lessons.md` only after a yes.

@@ -15,15 +15,10 @@
       "mcp__gdrive__read_file"
     ],
     "ask": [
-      "Edit(./harness/context/**)",
-      "Edit(./harness/checks/scoring.json)",
-      "Edit(./harness/memory/lessons.md)",
       "Edit(./CLAUDE.md)"
     ],
     "deny": [
       "Edit(./inbox/**)",
-      "Edit(./harness/memory/work-log.json)",
-      "Edit(./harness/memory/runs.jsonl)",
       "Bash(rm:*)",
       "PowerShell(Remove-Item:*)",
       "PowerShell(rm:*)",

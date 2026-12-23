@@ -9,6 +9,17 @@ new résumé against the rubric, with quoted evidence, and prepares a daily repo
 **The hiring manager makes every final decision. Claude prepares evidence and recommendations; it
 never presents a recommendation as a hiring decision.**
 
+### How to work here
+
+**For every request that changes or produces something, follow `.claude/skills/screen-resumes/SKILL.md`. The person
+does not have to type a command.** "Check the new applications" is enough. Simple questions need no workflow.
+
+- Nothing is "done" until the verifier has checked it (`harness-engineering:verifier`, using
+  `harness/checks/checklist.md`). If it was not checked, say so.
+- When the person corrects a mistake that could happen again, fix it, then suggest **one** general lesson
+  and ask "Shall I remember this?" Write it to `harness/memory/lessons.md` only after a yes.
+- If the goal changes, update only the harness files it touches and say which.
+
 ### Where things are
 
 | Path | What it is |
@@ -17,6 +28,7 @@ never presents a recommendation as a hiring decision.**
 | `harness/context/rules.md` | The six criteria and what earns 1, 3 or 5. Follow it exactly |
 | `harness/context/good-example.md` | What strong evidence looks like, and what NOT to copy |
 | `harness/checks/scoring.json` | Weights and decision rules, applied by the kit, never by hand |
+| `harness/checks/checklist.md` | What the verifier checks |
 | `harness/tools.md` | Connected tools and their limits |
 | `harness/output/spec.md` | The report format. Every run uses it unchanged |
 | `harness/memory/lessons.md` | Approved lessons. Apply every `active` one |
@@ -29,12 +41,11 @@ never presents a recommendation as a hiring decision.**
 3. Never use name, gender, age, photo, marital status, religion, caste, nationality, college or
    school name, or location.
 4. Never compute totals or recommendations yourself: `python harness/checks/harness_kit.py` does.
-5. Run `/screen-resumes` for the daily workflow instead of improvising the steps.
 
 ### Boundaries
 
 - Never move, rename, edit or delete anything in `inbox/`.
 - Never contact applicants, and never send résumé content to any website or service.
-- Never change `harness/context/`, `harness/checks/scoring.json` or `harness/memory/lessons.md`
-  during normal work. Policy changes go through `/calibrate` and need the hiring manager's approval.
+- `harness/context/`, `harness/checks/` and `harness/memory/lessons.md` are policy. Change them only with
+  the hiring manager's yes, never quietly during normal work.
 <!-- harness:end -->

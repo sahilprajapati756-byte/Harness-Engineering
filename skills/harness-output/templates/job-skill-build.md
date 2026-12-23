@@ -13,6 +13,7 @@ goal in `harness/state.json` and the next stage in `harness/output/spec.md`.
 
 Read `CLAUDE.md`, `harness/context/rules.md`, `harness/output/spec.md`, `harness/checks/checklist.md`,
 `harness/memory/decisions.md` and `harness/memory/lessons.md` (apply every `active` lesson).
+Look around with Glob, Grep and Read, not shell commands: they need no approval from the person.
 
 ## 2. Plan small
 
@@ -49,6 +50,9 @@ another read-only agent and tell it to follow the checklist.
 - `correct`: fix every `must`, run step 4 again, and have it checked once more. After two rounds, stop and
   show the person what is still open.
 - `escalate`: stop and ask {{decider}}, in plain words.
+
+The plugin keeps `harness/work/unreviewed.txt` and clears it after a verdict. Only read it; never write or clear
+it, by any means.
 
 If you add commands or folders the checklist does not know yet, suggest the new checklist line to the person.
 

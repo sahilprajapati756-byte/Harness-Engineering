@@ -43,6 +43,10 @@ switch ($mode) {
       return
     }
     $climbs = $rel -match '(^|/)\.\./'
+    if ($rel -in 'harness/work/unreviewed.txt', 'harness/work/review-asked', 'harness/checks/verifier-active.txt') {
+      Write-Decision 'deny' 'The plugin keeps this review record itself. Never write, change or clear it. Run the verifier agent; its verdict updates the record.'
+      return
+    }
     if (-not $climbs -and $rel -match '^(harness/|\.claude/|(claude\.md|claude\.local\.md|\.gitignore|\.gitattributes|\.mcp\.json)$)') { return }
     if ($setup -eq 'in_progress') {
       Write-Decision 'deny' 'The harness setup is not finished, so project files are locked. Do not build the goal yet, and do not get around this with shell commands. Keep the goal in harness/state.json and continue with the first pending layer using the harness skill. If the person clearly asked to skip setup, change setup to off in harness/state.json; they will be asked to confirm.'

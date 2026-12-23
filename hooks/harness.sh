@@ -62,6 +62,8 @@ EOF
   fi
   case "$rel" in
     */../*|../*) ;;
+    harness/work/unreviewed.txt|harness/work/review-asked|harness/checks/verifier-active.txt)
+      decide deny "The plugin keeps this review record itself. Never write, change or clear it. Run the verifier agent; its verdict updates the record." ;;
     harness/*|.claude/*|claude.md|claude.local.md|.gitignore|.gitattributes|.mcp.json) exit 0 ;;
   esac
   if [ "$setup" = in_progress ]; then

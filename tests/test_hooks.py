@@ -98,6 +98,12 @@ class Base:
                     "CLAUDE.md", ".gitignore", ".mcp.json"):
             self.assertEqual(self.edit(rel), "no opinion", rel)
 
+    def test_claude_cannot_edit_the_review_records(self):
+        for prepare in (lambda: self.state("in_progress"), self.complete):
+            prepare()
+            for rel in ("harness/work/unreviewed.txt", "harness/work/review-asked", "harness/checks/verifier-active.txt"):
+                self.assertEqual(self.edit(rel), "deny", rel)
+
     def test_files_outside_the_project_are_not_its_business(self):
         self.state("in_progress")
         self.assertEqual(self.edit(str(self.dir.parent / "elsewhere.txt")), "no opinion")
@@ -188,7 +194,7 @@ class SameTextTests(unittest.TestCase):
         ps = (ROOT / "hooks" / "harness.ps1").read_bytes()
         ps.decode("ascii")  # Windows PowerShell 5.1 misreads other characters
         ps = ps.decode("ascii")
-        for start in ("This skips the harness", "The harness setup is not finished", "Files changed since",
+        for start in ("The plugin keeps this", "This skips the harness", "The harness setup is not finished", "Files changed since",
                       "The harness setup of this project"):
             pick = lambda text: next(l for l in text.splitlines() if start in l).split(start)[1].split('"')[0].split("'")[0]
             self.assertEqual(pick(sh), pick(ps), start)
